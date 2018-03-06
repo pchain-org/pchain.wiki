@@ -1,0 +1,1 @@
+1，(p *StateProcessor) Process()，在追赶验证Block时调用了 ApplyTransactionEx，需要考虑对Validator激励分配是否正确。
