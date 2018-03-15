@@ -63,6 +63,8 @@
 
 1，validator rpc api编写 03.16 - 03.23
 
+2，从tendermint直接发送tx到ethereum时，需要对sender签名进行验证
+
 ***
 
 赵路
@@ -109,7 +111,7 @@ pchain-cli开发，并同步开发pchain测试工具
 
 5，validator加入退出机制，扩展为投票机制
 
-6，多链支持
+6，**多链支持**
 
 7，知识图谱
 
