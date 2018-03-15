@@ -11,6 +11,30 @@
 
 1，测试多个账号和余额的调配 03.14 - 03.19
 
+参见 ./src/github.com/tendermint/ethermint/dev/genesis.json， 其中alloc支持多个账户。每个账户的password都为私钥的前8个byte。这样用户拿到私钥之后就知道自己的password，然后可以进行更改
+
+"alloc": {
+
+    "0x7eff122b94897ea5b0e2a9abf47b86337fafebdc": {
+
+      "balance": "10000000000000000000000000000000000"
+
+    }，
+
+    "0x1234122b94897ea5b0e2a9abf47b86337fafebdc": {
+
+      "balance": "20000000000000000000000000000000000"
+
+    }，
+
+    "0x5678122b94897ea5b0e2a9abf47b86337fafebdc": {
+
+      "balance": "30000000000000000000000000000000000"
+
+    }，
+    ...
+  }
+
 2，zilliqa加密算法方案确定 03.20 - 03.23
 
 ***
