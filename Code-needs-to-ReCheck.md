@@ -2,6 +2,8 @@
 
 1，(p *StateProcessor) Process()，在追赶验证Block时调用了 ApplyTransactionEx，需要考虑对Validator激励分配是否正确。需要适配接管Ethereum原始的AccumulateRewards()函数
 
+2，geth的命令需要恢复，例如 geth update account。另外生成的可执行文件应该改为pchain。
+
 
 **Done List**
 
