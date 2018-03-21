@@ -109,9 +109,11 @@ merkle tree/block 数据压缩
 
 9，统一ethereum和ethermint的log机制
 
-9，知识图谱
+10，知识图谱
 
-10，智能数据
+11，智能数据
+
+12，evm新的指令支持以及性能优化方案
 
 
 ***
