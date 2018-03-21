@@ -107,6 +107,8 @@ merkle tree/block 数据压缩
 
 8，pchain升级机制的设计及软件自动下载升级
 
+9，统一ethereum和ethermint的log机制
+
 9，知识图谱
 
 10，智能数据
