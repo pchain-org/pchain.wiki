@@ -14,3 +14,7 @@ https://github.com/pchain-org/pchain/wiki/PCHAIN-Reward-Scheme
 About the code need to recheck
 
 https://github.com/pchain-org/pchain/wiki/Code-needs-to-ReCheck
+
+About the multi-chain
+
+https://github.com/pchain-org/pchain/wiki/Multi-Chain-design-and-implement
