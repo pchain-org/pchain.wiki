@@ -18,3 +18,6 @@ https://github.com/pchain-org/pchain/wiki/Code-needs-to-ReCheck
 About the multi-chain
 
 https://github.com/pchain-org/pchain/wiki/Multi-Chain-design-and-implement
+
+About the log
+https://github.com/pchain-org/pchain/wiki/About-the-log
