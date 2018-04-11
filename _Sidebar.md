@@ -4,6 +4,6 @@
 - [P2P network research and optimization](https://github.com/pchain-org/pchain/wiki/P2P-network-research-and-optimization)
 - [Multi Chain design and implement](https://github.com/pchain-org/pchain/wiki/Multi-Chain-design-and-implement)
 - [Smart data](https://github.com/pchain-org/pchain/wiki/smart-data)
-- [Smart data](https://github.com/pchain-org/pchain/wiki/Pchain-Client)
+- [Pchain client](https://github.com/pchain-org/pchain/wiki/Pchain-Client)
 
 **Other items**
