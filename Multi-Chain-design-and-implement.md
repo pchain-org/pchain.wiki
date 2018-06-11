@@ -57,17 +57,29 @@ imp:
 	查询特定/所有的子链信息
 
 
-**e) DepositChildChain**
+**e) DepositInMainChain**
 
 imp:
 
-	deposit时，无论是创建子链，或者在子链上消费，由chainMgr做中介
+	用户在主链上向一条子链抵押资金；与DepositInChildChain()一起使用
 
+**f) DepositInChildChain**
+
+imp:
+
+	用户在子链上提取在主链上向该条子链抵押的资金；与DepositInMainChain()一起使用
 	
-**f) WithdrawChildChain**
+**g) WithdrawFromChildChain**
 
-	withdraw时，由chainMgr做中介，退还资金给用户
+imp:
 
+	用户从子链上提取资金回主链；与WithdrawFromMainChain()一起使用
+
+**h) WithdrawFromMainChain**
+
+imp:
+
+	用户在主链上提取从子链上提取的资金；与WithdrawFromChildChain()一起使用
 
 上链
 
