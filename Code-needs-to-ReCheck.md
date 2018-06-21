@@ -8,6 +8,8 @@
 
 4，在由tendermint主动向ethereum发起交易时，添加私钥签名
 
+5，tendermint增加了ExtraData部分，需要在block中增加相应的Header来记录hash
+
 
 **Done List**
 
