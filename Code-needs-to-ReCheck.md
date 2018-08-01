@@ -10,6 +10,10 @@
 
 5，tendermint增加了ExtraData部分，需要在block中增加相应的Header来记录hash
 
+6, "DepositInChildChain"类型的tx无法通过PreCheck
+
+7, 关于跨链交易的gasLimit/gasPrice: 所有的手续费得在第一个rpc里面扣除，因为发送第二个rpc（"DepositInChildChain"/"WithdrawFromMainChain"）时，余额可能不足
+
 
 **Done List**
 
