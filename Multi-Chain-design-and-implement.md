@@ -23,23 +23,45 @@ Child Chain include the following functions(total functions of one PoS normal bl
 **a) CreateChildChain(from common.Address, chainId string, minValidators uint16, minDepositAmount *hexutil.Big, startBlock, endBlock uint64, gas, gasPrice *hexutil.Big)**
 
 Param: 
+
   from common.Address           // Address from the request
+
   chainId string                // Request Child Chain ID
-  minValidators uint16          // 
-  minDepositAmount *hexutil.Big // Min 
+
+  minValidators uint16          // Minimum Validators of the new Child Chain 
+
+  minDepositAmount *hexutil.Big // Minimum Deposit PAI of the new Child Chain
+
   startBlock, endBlock uint64   // Start/End Block height for launch child chain
+
   gas, gasPrice *hexutil.Big    // gas limit and gas price from the request
+
 
 imp:
 
         申请创建子链，将申请信息保存至ChainInfo DB
 
-
 validate:
 
-	chain id 是否已经存在
+	child chain id 是否已经被使用
 
  	from 地址是否为主链中当前epoch的validator
+
+ 	minValidators 是否小于官方指定的最小Validator数量
+
+ 	minDepositAmount 是否小于官方指定的最小抵押金额
+
+ 	startBlock 必须小于 endBlock
+
+ 	endBlock 必须大于当前最新的区块高度
+
+Sample Request: 
+
+curl -X POST \
+  http://localhost:8545/pchain \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","pchain-child-8", 1, "0x152D02C7E14AF6800000", 50,10000],"id":1}'
+
 
 **b) JoinChildChain(from common.Address, chainId string)**
 
@@ -48,14 +70,14 @@ imp:
 	对于其他节点来说，根据数据中相应的信息创建子链目录，然后chainMgr载入
 
 
-**c) LeaveChildChain(from common.Address, chainId string)**
+**c) LeaveChildChain(from common.Address, chainId string)** (TBD)
 
 imp：
 
 	对于其他节点来说，chainMgr停止该链运行，删除子链目录，在数据库中对该子链做停止标记
 
 
-**d) QueryChildChain(chainId string)**
+**d) QueryChildChain(chainId string)**  (TBD)
 
 imp:
 
