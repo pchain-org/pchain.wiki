@@ -1,17 +1,16 @@
+Multi-Chain contains one Main chain and multiple Child chains.
 
-Multi-Chain contain one main chain and multi side chains.
+Main includes the following functions:
 
-main includes the following functions:
+1, create one child chain
 
-1, create one side chain
+2, query for child chain
 
-2, query for side chain
-
-3, save the block-digest of side chain
+3, save the block-digest of child chain
 
 4, token-related features
 
-side chain include the following functions(total functions of one POS normal block-chain):
+Child Chain include the following functions(total functions of one PoS normal block-chain):
 
 1, deploy smart contract
 
@@ -21,13 +20,19 @@ side chain include the following functions(total functions of one POS normal blo
 主链子链 - RPC
 ************************************************************************************
 
-**a) CreateChildChain(from common.Address, chainId string)**
+**a) CreateChildChain(from common.Address, chainId string, minValidators uint16, minDepositAmount *hexutil.Big, startBlock, endBlock uint64, gas, gasPrice *hexutil.Big)**
+
+Param: 
+  from common.Address           // Address from the request
+  chainId string                // Request Child Chain ID
+  minValidators uint16          // 
+  minDepositAmount *hexutil.Big // Min 
+  startBlock, endBlock uint64   // Start/End Block height for launch child chain
+  gas, gasPrice *hexutil.Big    // gas limit and gas price from the request
 
 imp:
 
-        对于创建者来说，直接创建目录，然后chainMgr
-
-        对于其他节点来说，只将子链信息记入数据库
+        申请创建子链，将申请信息保存至ChainInfo DB
 
 
 validate:
