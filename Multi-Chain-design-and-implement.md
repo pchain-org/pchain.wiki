@@ -175,15 +175,61 @@ Sample Request:
 	
 **g) WithdrawFromChildChain**
 
+Param: 
+
+        from common.Address           // Account
+
+        amount *hexutil.Big           // Amount of PAI to Withdraw
+
+        gas, gasPrice *hexutil.Big    // (Optional) gas limit and gas price
+
 imp:
 
-	用户从子链上提取资金回主链；与WithdrawFromMainChain()一起使用
+        用户从子链上提取资金回主链；与WithdrawFromMainChain()一起使用
+
+validate:
+
+        是否有足够余额
+
+Sample Request: 
+
+        curl -X POST \
+          http://localhost:8545/pchain \
+          -H 'Content-Type: application/json' \
+          -d '{"jsonrpc":"2.0","method":"chain_withdrawFromChildChain","params"["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x3F870857A3E0E3800000"],"id":1}'
+
+
 
 **h) WithdrawFromMainChain**
 
+Param: 
+
+        from common.Address           // Account
+
+        chainId string                // Child Chain ID
+
+        txHash common.Hash            // Tx Hash from the WithdrawFromChildChain() rpc call
+
 imp:
 
-	用户在主链上提取从子链上提取的资金；与WithdrawFromChildChain()一起使用
+        用户在主链上提取从子链上提取的资金；与WithdrawFromChildChain()一起使用
+
+validate:
+
+        txHash是否在子链上真实存在
+
+        txHash是否已被使用
+
+        from和chainId是否匹配
+
+Sample Request: 
+
+        curl -X POST \
+          http://localhost:8545/pchain \
+          -H 'Content-Type: application/json' \
+          -d '{"jsonrpc":"2.0","method":"chain_withdrawFromMainChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "pchain_child_0", "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"],"id":1}'
+
+	
 
 上链
 
