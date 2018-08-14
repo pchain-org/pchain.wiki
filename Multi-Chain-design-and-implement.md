@@ -26,17 +26,17 @@ Child Chain includes the following functions(total functions of one PoS normal b
 
 Param: 
 
-  from common.Address           // Address from the request
+        from common.Address           // Address from the request
 
-  chainId string                // Request Child Chain ID
+        chainId string                // Request Child Chain ID
 
-  minValidators uint16          // Minimum Validators of the new Child Chain 
+        minValidators uint16          // Minimum Validators of the new Child Chain 
 
-  minDepositAmount *hexutil.Big // Minimum Deposit PAI of the new Child Chain
+        minDepositAmount *hexutil.Big // Minimum Deposit PAI of the new Child Chain
 
-  startBlock, endBlock uint64   // Start/End Block height for launch child chain
+        startBlock, endBlock uint64   // Start/End Block height for launch child chain
 
-  gas, gasPrice *hexutil.Big    // (Optional) gas limit and gas price from the request
+        gas, gasPrice *hexutil.Big    // (Optional) gas limit and gas price from the request
 
 
 imp:
@@ -45,58 +45,58 @@ imp:
 
 validate:
 
-	child chain id 是否已经被使用
+        child chain id 是否已经被使用
 
- 	minValidators 是否小于官方指定的最小Validator数量
+        minValidators 是否小于官方指定的最小Validator数量
 
- 	minDepositAmount 是否小于官方指定的最小抵押金额
+        minDepositAmount 是否小于官方指定的最小抵押金额
 
- 	startBlock 必须小于 endBlock
+        startBlock 必须小于 endBlock
 
- 	endBlock 必须大于当前最新的区块高度
+        endBlock 必须大于当前最新的区块高度
 
 Sample Request: 
 
-curl -X POST \
-  http://localhost:8545/pchain \
-  -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","pchain-child-8", 1, "0x152D02C7E14AF6800000", 50,10000],"id":1}'
+        curl -X POST \
+          http://localhost:8545/pchain \
+          -H 'Content-Type: application/json' \
+          -d '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","pchain-child-8", 1, "0x152D02C7E14AF6800000", 50,10000],"id":1}'
 
 
 **b) JoinChildChain(from common.Address, pubkey string, chainId string, depositAmount \*hexutil.Big, gas, gasPrice \*hexutil.Big)**
 
 Param: 
 
-  from common.Address           // Address from the request
+        from common.Address           // Address from the request
 
-  pubkey string                 // Public Key from the request
+        pubkey string                 // Public Key from the request
 
-  chainId string                // Joined Child Chain ID
+        chainId string                // Joined Child Chain ID
 
-  depositAmount *hexutil.Big    // Amount of the Deposit PAI to join the Child Chain
+        depositAmount *hexutil.Big    // Amount of the Deposit PAI to join the Child Chain
 
-  gas, gasPrice *hexutil.Big    // (Optional) gas limit and gas price from the request
+        gas, gasPrice *hexutil.Big    // (Optional) gas limit and gas price from the request
 
 imp:
 
-	加入子链的节点，将加入信息保存至ChainInfo DB，带满足子链启动条件后，chainMgr从ChainInfo DB中加载子链信息，并启动子链
+        加入子链的节点，将加入信息保存至ChainInfo DB，带满足子链启动条件后，chainMgr从ChainInfo DB中加载子链信息，并启动子链
 
 validate:
 
-	pubkey 地址是否和 from 匹配
+        pubkey 地址是否和 from 匹配
 
-	chainId 是否已经被申请
+        chainId 是否已经被申请
 
- 	depositAmount 账户中是否有足够金额
+        depositAmount 账户中是否有足够金额
 
- 	是否已经加入过此子链
+        是否已经加入过此子链
 
 Sample Request: 
 
-curl -X POST \
-  http://localhost:8545/pchain \
-  -H 'Content-Type: application/json' \
-  -d '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "pchain-child-8", "0x152D02C7E14AF6800000"],"id":1}'
+        curl -X POST \
+          http://localhost:8545/pchain \
+          -H 'Content-Type: application/json' \
+          -d '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "pchain-child-8", "0x152D02C7E14AF6800000"],"id":1}'
 
 **c) LeaveChildChain(from common.Address, chainId string)** (TBD)
 
