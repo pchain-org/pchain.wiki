@@ -1,16 +1,18 @@
 Multi-Chain contains one Main chain and multiple Child chains.
 
-Main includes the following functions:
+Main Chain includes the following functions:
 
-1, create one child chain
+1, Create one child chain
 
-2, query for child chain
+2, Join the child chain
 
-3, save the block-digest of child chain
+3, query for child chain (TBD)
 
-4, token-related features
+4, save the block-digest of child chain
 
-Child Chain include the following functions(total functions of one PoS normal block-chain):
+5, token-related features (TBD)
+
+Child Chain includes the following functions(total functions of one PoS normal block-chain):
 
 1, deploy smart contract
 
@@ -20,7 +22,7 @@ Child Chain include the following functions(total functions of one PoS normal bl
 主链子链 - RPC
 ************************************************************************************
 
-**a) CreateChildChain(from common.Address, chainId string, minValidators uint16, minDepositAmount *hexutil.Big, startBlock, endBlock uint64, gas, gasPrice *hexutil.Big)**
+**a) CreateChildChain(from common.Address, chainId string, minValidators uint16, minDepositAmount \*hexutil.Big, startBlock, endBlock uint64, gas, gasPrice \*hexutil.Big)**
 
 Param: 
 
@@ -34,7 +36,7 @@ Param:
 
   startBlock, endBlock uint64   // Start/End Block height for launch child chain
 
-  gas, gasPrice *hexutil.Big    // gas limit and gas price from the request
+  gas, gasPrice *hexutil.Big    // (Optional) gas limit and gas price from the request
 
 
 imp:
@@ -44,8 +46,6 @@ imp:
 validate:
 
 	child chain id 是否已经被使用
-
- 	from 地址是否为主链中当前epoch的validator
 
  	minValidators 是否小于官方指定的最小Validator数量
 
@@ -63,12 +63,40 @@ curl -X POST \
   -d '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","pchain-child-8", 1, "0x152D02C7E14AF6800000", 50,10000],"id":1}'
 
 
-**b) JoinChildChain(from common.Address, chainId string)**
+**b) JoinChildChain(from common.Address, pubkey string, chainId string, depositAmount \*hexutil.Big, gas, gasPrice \*hexutil.Big)**
+
+Param: 
+
+  from common.Address           // Address from the request
+
+  pubkey string                 // Public Key from the request
+
+  chainId string                // Joined Child Chain ID
+
+  depositAmount *hexutil.Big    // Amount of the Deposit PAI to join the Child Chain
+
+  gas, gasPrice *hexutil.Big    // (Optional) gas limit and gas price from the request
 
 imp:
 
-	对于其他节点来说，根据数据中相应的信息创建子链目录，然后chainMgr载入
+	加入子链的节点，将加入信息保存至ChainInfo DB，带满足子链启动条件后，chainMgr从ChainInfo DB中加载子链信息，并启动子链
 
+validate:
+
+	pubkey 地址是否和 from 匹配
+
+	chainId 是否已经被申请
+
+ 	depositAmount 账户中是否有足够金额
+
+ 	是否已经加入过此子链
+
+Sample Request: 
+
+curl -X POST \
+  http://localhost:8545/pchain \
+  -H 'Content-Type: application/json' \
+  -d '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "pchain-child-8", "0x152D02C7E14AF6800000"],"id":1}'
 
 **c) LeaveChildChain(from common.Address, chainId string)** (TBD)
 
