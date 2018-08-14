@@ -114,15 +114,64 @@ imp:
 
 **e) DepositInMainChain**
 
+Param: 
+
+        from common.Address           // Account
+
+        chainId string                // Child Chain ID
+
+        amount *hexutil.Big           // Amount of PAI to Deposit
+
+        gas, gasPrice *hexutil.Big    // (Optional) gas limit and gas price
+
+
 imp:
 
-	用户在主链上向一条子链抵押资金；与DepositInChildChain()一起使用
+        用户在主链上向一条子链抵押资金；与DepositInChildChain()一起使用
+
+validate:
+
+        child chain 是否已经在运行
+
+        是否有足够余额
+
+Sample Request: 
+
+        curl -X POST \
+          http://localhost:8545/pchain \
+          -H 'Content-Type: application/json' \
+          -d '{"jsonrpc":"2.0","method":"chain_depositInMainChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "pchain_child_0", "0xA968163F0A57B4000000", "0x5208", "0xBA43B7400"],"id":1}'
+
+
 
 **f) DepositInChildChain**
 
+Param: 
+
+        from common.Address           // Account
+
+        txHash common.Hash            // Tx Hash from the DepositInMainChain() rpc call
+
 imp:
 
-	用户在子链上提取在主链上向该条子链抵押的资金；与DepositInMainChain()一起使用
+        用户在子链上提取在主链上向该条子链抵押的资金；与DepositInMainChain()一起使用
+
+validate:
+
+        txHash是否在主链上真实存在
+
+        txHash是否已被使用
+
+        from和chainId是否匹配
+
+Sample Request: 
+
+        curl -X POST \
+          http://localhost:8545/pchain \
+          -H 'Content-Type: application/json' \
+          -d '{"jsonrpc":"2.0","method":"chain_depositInChildChain","params"["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x31d6fe38869272a821ac7a2b3b00aba9cb486f02cc570895f8f5d2dea8f7b5dc"],"id":1}'
+
+
 	
 **g) WithdrawFromChildChain**
 
