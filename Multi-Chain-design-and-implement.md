@@ -19,7 +19,7 @@ Child Chain includes the following functions(total functions of one PoS normal b
 2, RPC
 
 ************************************************************************************
-主链子链 - RPC
+Main/Child Chain - RPC
 ************************************************************************************
 
 **a) CreateChildChain(from common.Address, chainId string, minValidators uint16, minDepositAmount \*hexutil.Big, startBlock, endBlock uint64, gas, gasPrice \*hexutil.Big)**
@@ -41,19 +41,19 @@ Param:
 
 imp:
 
-        申请创建子链，将申请信息保存至ChainInfo DB
+        Send an application of Child Chain Creation, save the application into the ChainInfo DB
 
 validate:
 
-        child chain id 是否已经被使用
+        child chain id hasn't been used
 
-        minValidators 是否小于官方指定的最小Validator数量
+        minValidators must greater or equal than the official validator count
 
-        minDepositAmount 是否小于官方指定的最小抵押金额
+        minDepositAmount must greater or equal than the official deposit amount
 
-        startBlock 必须小于 endBlock
+        startBlock must less than endBlock
 
-        endBlock 必须大于当前最新的区块高度
+        endBlock must greater than the current block height
 
 Sample Request: 
 
@@ -79,17 +79,17 @@ Param:
 
 imp:
 
-        加入子链的节点，将加入信息保存至ChainInfo DB，带满足子链启动条件后，chainMgr从ChainInfo DB中加载子链信息，并启动子链
+        Send a request to Join the child chain, save the Join Application into the ChainInfo DB, after the blockchain match the criteria of the child chain, chainMgr will load the Child Chain Data from ChainInfo DB then start it
 
 validate:
 
-        pubkey 地址是否和 from 匹配
+        pubkey and from must be match
 
-        chainId 是否已经被申请
+        chainId has been applied
 
-        depositAmount 账户中是否有足够金额
+        the balance of from account has sufficient depositAmount
 
-        是否已经加入过此子链
+        user has already joined the child chain
 
 Sample Request: 
 
