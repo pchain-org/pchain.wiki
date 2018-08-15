@@ -212,7 +212,7 @@ Param:
 
 imp:
 
-        Apply the funds that are mortgaged on child chain to the main chain. Should be used WithdrawFromChildChain()
+        Apply the funds that are mortgaged on child chain to the main chain. Should be used with WithdrawFromChildChain()
 
 validate:
 
