@@ -127,13 +127,13 @@ Param:
 
 imp:
 
-        用户在主链上向一条子链抵押资金；与DepositInChildChain()一起使用
+        Mortgage funds to a child chain from the main chain. Should be used with DepositInChildChain()
 
 validate:
 
-        child chain 是否已经在运行
+        child chain must be running
 
-        是否有足够余额
+        the account must have enough balance
 
 Sample Request: 
 
@@ -154,15 +154,15 @@ Param:
 
 imp:
 
-        用户在子链上提取在主链上向该条子链抵押的资金；与DepositInMainChain()一起使用
+        Deposit the funds that are mortgaged on the main chain to the child chain. Should be used with DepositInMainChain()
 
 validate:
 
-        txHash是否在主链上真实存在
+        txHash must be valid on the main chain
 
-        txHash是否已被使用
+        txHash never used before
 
-        from和chainId是否匹配
+        from/chainId must match
 
 Sample Request: 
 
@@ -185,11 +185,11 @@ Param:
 
 imp:
 
-        用户从子链上提取资金回主链；与WithdrawFromMainChain()一起使用
+        Mortgage funds from child chain to the main chain. Should be used with WithdrawFromMainChain()
 
 validate:
 
-        是否有足够余额
+        the account must have enough balance
 
 Sample Request: 
 
@@ -212,15 +212,15 @@ Param:
 
 imp:
 
-        用户在主链上提取从子链上提取的资金；与WithdrawFromChildChain()一起使用
+        Apply the funds that are mortgaged on child chain to the main chain. Should be used WithdrawFromChildChain()
 
 validate:
 
-        txHash是否在子链上真实存在
+        txHash must be valid on child chain
 
-        txHash是否已被使用
+        txHash never used before
 
-        from和chainId是否匹配
+        from/chainId must match
 
 Sample Request: 
 
