@@ -16,8 +16,8 @@
 6.  Smart Contract 
       
 6.1 helloworld.sol
-pragma solidity ^0.4.23;
 
+pragma solidity ^0.4.23;
 contract Helloworld{
     uint256 public keyword;
     
