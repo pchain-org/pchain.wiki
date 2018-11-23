@@ -18,7 +18,9 @@
 6.1 helloworld.sol
 
 pragma solidity ^0.4.23;
+
 contract Helloworld{
+
     uint256 public keyword;
     
     function set(uint256 k) public{
@@ -29,6 +31,7 @@ contract Helloworld{
         k = keyword;
     }
 }
+
 
 6.2 Deploy contract with web3(Javascript Demo)
 
