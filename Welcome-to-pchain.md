@@ -1,0 +1,5 @@
+1. PCHAIN is the first native multichain system in the world supporting EVM where main chains and child chains have good interoperability. Compared with the hardware requirements of traditional projects, the server costs using PCHAIN are reduced by 143 times, while CPU power and memory access are increased by 64 and 244 times, respectfully.
+2. The innovative PDBFT consensus algorithm effectively reduces the communication cost from N2 to N. Meanwhile, in contrast with the traditional DPOS algorithm, the efficiency is improved by 12 times while the decentralization degree is improved by 100 times. 
+3. The PCHAIN dynamic super node is the first proof of stake (PoS) reward system with pure dynamics that reduces the Matthew Effect, improving the fairness and stability of the overall system.
+4. Smart Data, a new Oracle mechanism based on the knowledge graph makes it easier to encapsulate smart contract, addresses issues where there is only internal knowledge of smart contracts.
+5. The PCHAIN smart contracts can be easily invoked with other non-native tokens (BCH, ERC20) on other chains by using the toolkit provided by PCHAIN.
