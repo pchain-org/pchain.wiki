@@ -112,6 +112,3 @@
       --childChain value  Specify one or more child chain should be start. Ex: child-1,child-2
       --help, -h          show help
 
-
-    COPYRIGHT:
-       Copyright 2018-2018 The pchain Authors
