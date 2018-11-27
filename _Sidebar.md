@@ -1,5 +1,5 @@
 **Overview**
-- [Welcome to pchain](http://about:blank)
+- [Welcome to pchain](https://github.com/pchain-org/pchain/wiki/Welcome-to-pchain)
 - [Build](http://about:blank)
 - [Run pchain](http://about:blank)
 - [Run pchain In Docker](http://about:blank)
