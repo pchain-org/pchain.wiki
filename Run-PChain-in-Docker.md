@@ -1,5 +1,5 @@
-## Run Pchain on Dockers
-One of the quickest ways to get Pchain up and running on your machine is by using Docker.
+## Run PChain on Dockers
+One of the quickest ways to get PChain up and running on your machine is by using Docker.
 
 ### Get docker on your PC
 First make sure you have docker installed on your PC.   
