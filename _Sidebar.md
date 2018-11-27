@@ -6,6 +6,7 @@
 - [Run pchain with scripts](http://about:blank)
 
 **Developer Guide**
+- [Command Line Options](http://about:blank)
 - [RPC](http://about:blank)
 - [Development Demo](http://about:blank)
 
