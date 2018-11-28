@@ -11,7 +11,7 @@
 - [Smart Contract In Pchain](https://github.com/pchain-org/pchain/wiki/Smart-Contract-In-Pchain)
 
 **Architecture and Design**
-- [Multi Chain](http://about:blank)
+- [Multi Chain](https://github.com/pchain-org/pchain/wiki/Multi-Chain)
 - [Reward Scheme](http://about:blank)
 - [PDBFT Consensus Algorithm](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-Algorithm)
 - [Delegation](http://about:blank)
