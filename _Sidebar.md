@@ -13,7 +13,7 @@
 **Architecture and Design**
 - [Multi Chain](http://about:blank)
 - [Reward Scheme](http://about:blank)
-- [PDBFT](http://about:blank)
+- [PDBFT Consensus Algorithm](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-Algorithm)
 - [Delegation](http://about:blank)
 - [Smart data](http://about:blank)
 
