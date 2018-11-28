@@ -21,5 +21,5 @@
 **Issues**
 - [Issues](http://about:blank)
 
-**Other""
-- [Super Node Campaign](http://about:blank)
+**Other**
+- [Executive Super Node Campaign](https://github.com/pchain-org/pchain/wiki/Executive-Super-Node-Campaign)
