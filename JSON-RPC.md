@@ -1,0 +1,461 @@
+Besides the standard [Ethereum JSON RPC](https://github.com/ethereum/wiki/wiki/JSON-RPC), Here lists the PChain JSON RPC.
+
+Default url is http://localhost:6969
+
+JSON-RPC methods:
+
+* [chain_createChildChain](#chain_createchildchain)
+* [chain_joinChildChain](#chain_joinchildchain)
+* [chain_depositInMainChain](#chain_depositinmainchain)
+* [chain_depositInChildChain](#chain_depositinchildchain)
+* [chain_withdrawFromChildChain](#chain_withdrawfromchildchain)
+* [chain_withdrawFromMainChain](#chain_withdrawfrommainchain)
+
+* [tdm_voteNextEpoch](#tdm_votenextepoch)
+* [tdm_revealVote](#tdm_revealvote)
+
+* [tdm_getCurrentEpochNumber](#tdm_getcurrentepochnumber)
+* [tdm_getEpoch](#tdm_getepoch)
+* [tdm_getEpochVote](#tdm_getepochvote)
+
+* [eth_getBalance](#eth_getbalance)
+
+
+***
+
+#### chain_createChildChain
+
+Send an application of Child Chain Creation, save the application into the ChainInfo DB
+
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `chainId`, string - child chain id
+3. `minValidators`, hex string - Minimum Validators of the new Child Chain
+4. `minDepositAmount`, hex string - Minimum Deposit PAI of the new Child Chain
+5. `startBlock`, hex string - Start Block height for launch child chain
+6. `endBlock`, hex string - End Block height for launch child chain
+7. `gas`, hex string - gas limit from the request
+8. `gasPrice`, hex string - gas price from the request
+
+```js
+params: [
+   "0xa349d8a4e35f0c922377168daae653b5c9f1d370",
+   "pchain-child-8",
+   "0x1",
+   "0x152D02C7E14AF6800000",
+   "0x32",
+   "0x7D0"
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_createChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","pchain-child-8", "0x1", "0x152D02C7E14AF6800000", "0x32","0x7D0"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xadef13..."
+}
+```
+
+***
+
+#### chain_joinChildChain
+
+Send a request to Join the child chain, save the Join Application into the ChainInfo DB, after the blockchain match the criteria of the child chain, chainMgr will load the Child Chain Data from ChainInfo DB then start it
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `pubkey`, string - Public Key who triggers the action
+3. `chainId`, string - child chain id
+4. `depositAmount`, hex string - Amount of the Deposit PAI to join the Child Chain
+5. `gas`, hex string - gas limit from the request
+6. `gasPrice`, hex string - gas price from the request
+
+```js
+params: [
+   "0xa349d8a4e35f0c922377168daae653b5c9f1d370",
+  "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1",
+   "pchain-child-8",
+   "0x152D02C7E14AF6800000"
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "pchain-child-8", "0x152D02C7E14AF6800000"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xadef13..."
+}
+```
+
+***
+
+#### chain_depositInMainChain
+
+Deposit from the main chain to child chain (step 1). Should be used with chain_depositInChildChain.
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `chainId`, string - child chain id
+3. `amount`, hex string - amount of PAI to deposit
+4. `gas`, hex string - gas limit from the request
+5. `gasPrice`, hex string - gas price from the request
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "pchain_child_0",
+   "0xA968163F0A57B4000000",
+   "0x5208",
+   "0xBA43B7400"
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_depositInMainChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "pchain_child_0", "0xA968163F0A57B4000000", "0x5208", "0xBA43B7400"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x31d6fe..."
+}
+```
+
+***
+
+#### chain_depositInChildChain
+
+Deposit from the main chain to child chain (step 2). Should be used with chain_depositInMainChain
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `txHash`, string - Tx Hash of the chain_depositInMainChain rpc
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "0x31d6fe38869272a821ac7a2b3b00aba9cb486f02cc570895f8f5d2dea8f7b5dc",
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_depositInChildChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x31d6fe38869272a821ac7a2b3b00aba9cb486f02cc570895f8f5d2dea8f7b5dc"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x60c54f..."
+}
+```
+
+***
+
+#### chain_withdrawFromChildChain
+
+Withdraw from child chain to the main chain (step 1). Should be used with chain_withdrawFromMainChain
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `amount`, hex string - amount of PAI to withdraw
+3. `gas`, hex string - gas limit from the request
+4. `gasPrice`, hex string - gas price from the request
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "0x3F870857A3E0E3800000",
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_withdrawFromChildChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x3F870857A3E0E3800000"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x6ff2ac..."
+}
+```
+
+***
+
+#### chain_withdrawFromMainChain
+
+Withdraw from child chain to the main chain (step 2). Should be used with chain_withdrawFromChildChain
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `amount`, hex string - amount of PAI to withdraw
+3. `chainId`, string - child chain id
+4. `txHash`, string - Tx Hash of the chain_withdrawFromChildChain rpc
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "0x3F870857A3E0E3800000",
+   "pchain_child_0",
+   "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_withdrawFromMainChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x3F870857A3E0E3800000", "pchain_child_0", "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xdacc81..."
+}
+```
+
+***
+
+#### tdm_voteNextEpoch
+
+vote the next epoch
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `voteHash`, hex string - hash of the vote
+
+```js
+params: [
+   "0xB3544059698177F14968D29A25AFD0D6D65F4534",
+   "0x123456..."
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_voteNextEpoch","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x1234564bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xa4r5b7..."
+}
+```
+
+***
+
+#### tdm_revealVote
+
+reveal the vote
+
+##### Parameters
+
+1. `from`, address - the address who triggers the action
+2. `pubkey`, string - Public Key who triggers the action
+3. `amount`, hex string - the amount of vote
+4. `salt`, string - salt string
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_revealVote","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "0x152D02C7E14AF6800000", "tlas"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xbbr5b7..."
+}
+```
+
+***
+
+#### tdm_getCurrentEpochNumber
+
+Returns the current epoch number
+
+##### Parameters
+
+none
+
+##### Returns
+
+`epochNumber`, int - current epoch number
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getCurrentEpochNumber","params":[],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": 1
+}
+```
+
+***
+
+#### tdm_getEpoch
+
+Returns the epoch details
+
+##### Parameters
+
+1. `number`, int - epoch number
+
+```js
+params: [
+   "1",
+]
+```
+
+##### Returns
+
+`result`, string - detail of the specific epoch, such as validators, start block, end block, reward per block
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getEpoch","params":[1],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": {
+      "number": 0,
+      "reward_per_block": 0,
+      "start_block": 0,
+      "end_block": 2592000,
+      ...
+   }
+}
+```
+
+***
+
+#### tdm_getEpochVote
+
+Returns the votes details of the next epoch
+
+##### Parameters
+
+none
+
+##### Returns
+
+`result`, string - votes detail of the next epoch, such as epoch number, start block, end block, votes
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getEpochVote","params":[],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": {
+      "votes": ...,
+      "start_block": 0,
+      "end_block": 2592000,
+      ...
+   }
+}
+```
+
+***
+
+#### eth_getBalance
+
+Returns the balance of the account of given address.
+
+##### Parameters
+
+1. `DATA`, 20 Bytes - address to check for balance.
+2. QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending"
+
+```js
+params: [
+   '0x407d73d8a49eeb85d32cf465507dd71d507100c1',
+   100
+]
+```
+
+##### Returns
+
+`QUANTITY` - integer of the current balance in p-wei.
+
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBalance","params":["0x407d73d8a49eeb85d32cf465507dd71d507100c1", 100],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x0234c8a3397aab58" // 158972490234375000
+}
+```
+
