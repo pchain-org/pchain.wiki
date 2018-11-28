@@ -16,6 +16,6 @@
 - [PDBFT Consensus Algorithm](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-Algorithm)
 - [Delegation](http://about:blank)
 - [Smart data](http://about:blank)
-
+- [Dynamic Join-and-Exit-of Validator](https://github.com/pchain-org/pchain/wiki/Dynamic-Join-and-Exit-of-Validator)
 **Issues**
 - [Issues](http://about:blank)
