@@ -7,7 +7,7 @@
 
 **Developer Guide**
 - [Command Line Options](https://github.com/pchain-org/pchain/wiki/Command-Line-Options)
-- [RPC](http://about:blank)
+- [JSON RPC](https://github.com/pchain-org/pchain/wiki/JSON-RPC)
 - [Development Demo](http://about:blank)
 
 **Architecture and Design**
