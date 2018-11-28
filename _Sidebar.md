@@ -6,7 +6,7 @@
 - [Run pchain with scripts](http://about:blank)
 
 **Developer Guide**
-- [Command Line Options](http://about:blank)
+- [Command Line Options](https://github.com/pchain-org/pchain/wiki/Command-Line-Options)
 - [RPC](http://about:blank)
 - [Development Demo](http://about:blank)
 
