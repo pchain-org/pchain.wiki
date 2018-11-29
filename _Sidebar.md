@@ -1,7 +1,6 @@
 **Overview**
 - [Welcome to pchain](https://github.com/pchain-org/pchain/wiki/Welcome-to-pchain)
-- [Build](http://about:blank)
-- [Run pchain](http://about:blank)
+- [Build and start pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
 - [Run pchain In Docker](https://github.com/pchain-org/pchain/wiki/Run-PChain-in-Docker)
 - [Run pchain with scripts](http://about:blank)
 
