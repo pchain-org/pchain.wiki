@@ -2,7 +2,7 @@
 - [Welcome to pchain](https://github.com/pchain-org/pchain/wiki/Welcome-to-pchain)
 - [Build and start pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
 - [Run pchain In Docker](https://github.com/pchain-org/pchain/wiki/Run-PChain-in-Docker)
-- [Run pchain with scripts](http://about:blank)
+- [Run pchain with scripts](https://github.com/pchain-org/pchain/wiki/Run-pchain-with-scripts)
 
 **Developer Guide**
 - [Command Line Options](https://github.com/pchain-org/pchain/wiki/Command-Line-Options)
