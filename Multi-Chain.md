@@ -1,38 +1,42 @@
 
 1, what is multi-chain
 
-多链是pchain所支持的多个链条并存的结构，由一条主链和多个并行的子链构成。这也是多链名称的由来。
+Multi-chain is the structure of co-existing chains in pchain, it contains one main chain and necessary number of parallel child chains.
 
 2, responsibilities of different types of chain
 
-Pchain中有两种类型的链条，一种是主链，在pchain中只存在一条。另外一种是子链，可以有多条；子链在pchain中可以存在多条，相互之间独立并且对等。
+Pchain has two types of chains, one is main chain, there is only one main chain in pchain; another is child-chain, there could be many, and they are identical and independent.
 
-主链主要负责账户资金的存储和中转，以及子链相应数据的存证。子链主要负责智能合约的执行。主链和子链都使用PAI(pchain的内生toke)进行交易费用的支付；子链的PAI和主链的PAI具有同样的价值，子链之间的PAI通过主链进行中转。
+Main chain is responsible for balance record/transfer, and storage of child-chains’ data. Child is responsible for smart contract’s running. For both main chain and child chains, PAI(pchain’s token) is paid for their transaction. PAI in mains and child chains have the same value, and can be transferred between main chain and child chains.
 
 3, design for multi-chain  
 
   * every chain has its own stack(consensus, tx, block,evm)
 
-  主链和子链都分别运行自己的协议栈(stack)，这些协议栈在大部分的模块上都采用相同的逻辑。例如共识系统(PDBFT)，交易的接收与处理，区块的存储，包括EVM的执行等等。
+     In pchain, main chain and child chains run their stacks individually, these stacks share same logic for most modules, such as consensus algorithm(PDBFT), receive and process of transaction, storage of block, execution of EVM etc.
 
-  不同之处主要在于，主链的stack限制了智能合约部署的交易，子链初始化时不发行token。
+     The difference between main’s stack and child chain’s stack is: the stack of main chain limits depolyment of smart contract; the stack of child chains does not issue their own token, main chain and child chains share one PAI.
 
- * rpc
+  * rpc
 
-pchain针对多链结构对RPC模块进行了改造，每条链独立地处理各自接收到的rpc请求。在调用时，在url中增加链条的id来进行区分。例如访问子链childchain-0，采用post调用的url为http://pchain-node/childchain-0。
+      Pchain writes specific RPC logic for multi-chain, every child handles its own RPC requirements individually. When calling, it just needs adding chain id in url’s path to differentiate the chain which is the requirement for. For example, when access child chain ‘childchain-0’, the url to POST is http://pchain-node/childchain-0.
 
   * p2p
 
-  得益于ethereum的p2p模块设计，在每个链条启动时，只需要在ProtocolManager中加入相应的对应关系，p2p消息在某条子链发送之后可以发送到其他节点相对应的链条。
+      By taking advantage of design of ethereum’s P2P module, when initials and starts one chain,  adding the mapping of chain and one sub protocol(just supplies a name) into ProtocolManager will make p2p messages are correctly routed within related chains.
 
   * chain manager and cross-chain helper
 
-  处于链条之外的还有两个实体，一个是对链条信息进行管理的实体-ChainManager，该实体主要处理各个链条自身的信息（例如当前的epoch和对应的validator），以及链条的启动流程。
+     There are 2 entities outside the stacks coordinating the chains. One is ChainManager, which holds all chain’s information such as epochs and their validators, and also manages the initialing/start process of all chain.
 
-  另一个是CrossChainHelper，这个实体主要注入到各个链条的stack之中，当主/子链条在stack内部需要调用跨链的功能时提供相应的协助。
+     Another is CrossChainHelper, which is injected into every chain’s stack. When main/child chain needs to retrieve cross-chain information or call cross-chain functions, CrossChainHelper will come in handy.
 
 4, what multi-chain can supply
 
   * Easily create company’s own chain
 
+     Any company has enough PAI and enough valitadors, it can create one child-chain in pchain. And this child chain would act as a normal public chain or consortium chain, the company will get all features blockchain technology supplies.
+
   * multi-chain can co-operate together to achieve large scale business logic
+
+  由于每条链有独立的处理能力，所以当把业务模块进行拆分，各个业务模块之间可以独立执行的时候，可以将每个模块部署成一个链条，这样就算非常大型的业务也可以部署到pchain上。
