@@ -60,3 +60,4 @@
 
 	tail -f pchain.log
 
+The instrunctions above shows how to build and run pchain in one node, to run pchain with multi-nodes/multi-chain, you can refer to [Run pchain with scripts](https://github.com/pchain-org/pchain/wiki/Run-pchain-with-scripts)
