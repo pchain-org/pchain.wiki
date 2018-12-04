@@ -17,8 +17,5 @@
 - [Smart data](http://about:blank)
 - [Dynamic Join-and-Exit-of Validator](https://github.com/pchain-org/pchain/wiki/Dynamic-Join-and-Exit-of-Validator)
 
-**Issues**
-- [Issues](http://about:blank)
-
 **Other**
 - [Executive Super Node Campaign](https://github.com/pchain-org/pchain/wiki/Executive-Super-Node-Campaign)
