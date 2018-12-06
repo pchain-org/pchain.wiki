@@ -1,24 +1,11 @@
 Welcome to the pchain wiki!
 
+As shown on the right part of this page, you can get familiar with pchain in different dimensions:
 
-Here is the update of discussions and tasks
+* To get an overview of pchain, or try pchain, you can read **Overview**
 
-https://github.com/pchain-org/pchain/wiki/Update
+* The **Developer Guide** supplies information of CLI and API for developers
 
+* **Architecture and Design** discovers the concepts and designs pchain contains
 
-About the implementation for reward scheme of PCHAIN
-
-https://github.com/pchain-org/pchain/wiki/PCHAIN-Reward-Scheme
-
-
-About the code need to recheck
-
-https://github.com/pchain-org/pchain/wiki/Code-needs-to-ReCheck
-
-About the multi-chain
-
-https://github.com/pchain-org/pchain/wiki/Multi-Chain-design-and-implement
-
-About the log
-
-https://github.com/pchain-org/pchain/wiki/About-the-log
+* **Others** gives other useful information like published papers
