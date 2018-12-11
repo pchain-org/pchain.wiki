@@ -76,29 +76,31 @@ Send a request to Join the child chain, save the Join Application into the Chain
 ##### Parameters
 
 1. `from`, address - the address who triggers the action
-2. `pubkey`, string - Public Key who triggers the action
+2. `pubkey`, hex string - the BLS Public Key who triggers the action
 3. `chainId`, string - child chain id
 4. `depositAmount`, hex string - Amount of the Deposit PAI to join the Child Chain
-5. `gas`, hex string - gas limit from the request
-6. `gasPrice`, hex string - gas price from the request
+5. `signature`, hex string - the signature of BLS Public Key, signed by from address. (How to sign, see personal_sign)
+6. `gas`, hex string - gas limit from the request
+7. `gasPrice`, hex string - gas price from the request
 
 ```js
 params: [
-   "0xa349d8a4e35f0c922377168daae653b5c9f1d370",
-  "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1",
+   "0x5CE010Bf008Ba976Dd80Ed968a2f916190Cf9b4f",
+  "5CCB45F727A7075C9336DF357A3610DD884FD97E64FFB51EED30890B8B3519E36D1C211A7BC1335C09CE654779328F1D01D997C1B2C5F9D196AD67FA5AF7A00273CED363C50D8F12B4EA096AFB859D6311C63C910752D41C0532C2D2654DCA863F7D56B2B9C33E0E7A5A0349F6B4FC20AE15526C5463F11D76FA92AB183ECEBE",
    "pchain-child-8",
-   "0x152D02C7E14AF6800000"
+   "0x152D02C7E14AF6800000",
+   "0xafa26683d9f2821ef019566be76afb917d89869857e6b52ab9fdcdc66540299010e6442a7aaa8b51f4b44c8dadb79e2a42a0699a9d9c510e8333ead6833438131b"
 ]
 ```
 
 ##### Returns
 
-`hash`, string - the transaction hash
+`hash`, hex string - the transaction hash
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":["0xa349d8a4e35f0c922377168daae653b5c9f1d370","04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "pchain-child-8", "0x152D02C7E14AF6800000"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":["0x5CE010Bf008Ba976Dd80Ed968a2f916190Cf9b4f","5CCB45F727A7075C9336DF357A3610DD884FD97E64FFB51EED30890B8B3519E36D1C211A7BC1335C09CE654779328F1D01D997C1B2C5F9D196AD67FA5AF7A00273CED363C50D8F12B4EA096AFB859D6311C63C910752D41C0532C2D2654DCA863F7D56B2B9C33E0E7A5A0349F6B4FC20AE15526C5463F11D76FA92AB183ECEBE", "pchain-child-8", "0x152D02C7E14AF6800000", "0xafa26683d9f2821ef019566be76afb917d89869857e6b52ab9fdcdc66540299010e6442a7aaa8b51f4b44c8dadb79e2a42a0699a9d9c510e8333ead6833438131b"],"id":1}'
 
 // Result
 {
