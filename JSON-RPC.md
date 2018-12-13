@@ -79,9 +79,9 @@ Send a request to Join the child chain, save the Join Application into the Chain
 2. `pubkey`, hex string - the BLS Public Key who triggers the action
 3. `chainId`, string - child chain id
 4. `depositAmount`, hex string - Amount of the Deposit PAI to join the Child Chain
-5. `signature`, hex string - the signature of BLS Public Key, signed by from address. (How to sign, see personal_sign)
-6. `gas`, hex string - gas limit from the request
-7. `gasPrice`, hex string - gas price from the request
+5. `signature`, hex string - the signature of From Address, signed by BLS Private Key. (How to sign, see chain_signAddress)
+6. `gas`, hex string - (optional, default: 21000) gas limit from the request
+7. `gasPrice`, hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
@@ -89,7 +89,7 @@ params: [
   "5CCB45F727A7075C9336DF357A3610DD884FD97E64FFB51EED30890B8B3519E36D1C211A7BC1335C09CE654779328F1D01D997C1B2C5F9D196AD67FA5AF7A00273CED363C50D8F12B4EA096AFB859D6311C63C910752D41C0532C2D2654DCA863F7D56B2B9C33E0E7A5A0349F6B4FC20AE15526C5463F11D76FA92AB183ECEBE",
    "pchain-child-8",
    "0x152D02C7E14AF6800000",
-   "0xafa26683d9f2821ef019566be76afb917d89869857e6b52ab9fdcdc66540299010e6442a7aaa8b51f4b44c8dadb79e2a42a0699a9d9c510e8333ead6833438131b"
+   "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73"
 ]
 ```
 
