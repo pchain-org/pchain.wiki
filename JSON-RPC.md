@@ -80,7 +80,7 @@ Send a request to Join the child chain, save the Join Application into the Chain
 2. `pubkey`: hex string, 128 Bytes - the BLS Public Key who triggers the action
 3. `chainId`: string - child chain id
 4. `depositAmount`: hex string - Amount of the Deposit PAI to join the Child Chain
-5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see chain_signAddress)
+5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [chain_signAddress](#chain_signAddress))
 6. `gas`: hex string - (optional, default: 21000) gas limit from the request
 7. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
