@@ -75,13 +75,13 @@ Send a request to Join the child chain, save the Join Application into the Chain
 
 ##### Parameters
 
-1. `from`, address - the address who triggers the action
-2. `pubkey`, hex string - the BLS Public Key who triggers the action
-3. `chainId`, string - child chain id
-4. `depositAmount`, hex string - Amount of the Deposit PAI to join the Child Chain
-5. `signature`, hex string - the signature of From Address, signed by BLS Private Key. (How to sign, see chain_signAddress)
-6. `gas`, hex string - (optional, default: 21000) gas limit from the request
-7. `gasPrice`, hex string - (optional, default: 1 gwei) gas price from the request
+1. `from`: address, 20 Bytes - the address who triggers the action
+2. `pubkey`: hex string, 128 Bytes - the BLS Public Key who triggers the action
+3. `chainId`: string - child chain id
+4. `depositAmount`: hex string - Amount of the Deposit PAI to join the Child Chain
+5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see chain_signAddress)
+6. `gas`: hex string - (optional, default: 21000) gas limit from the request
+7. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
@@ -100,7 +100,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":["0x5CE010Bf008Ba976Dd80Ed968a2f916190Cf9b4f","5CCB45F727A7075C9336DF357A3610DD884FD97E64FFB51EED30890B8B3519E36D1C211A7BC1335C09CE654779328F1D01D997C1B2C5F9D196AD67FA5AF7A00273CED363C50D8F12B4EA096AFB859D6311C63C910752D41C0532C2D2654DCA863F7D56B2B9C33E0E7A5A0349F6B4FC20AE15526C5463F11D76FA92AB183ECEBE", "pchain-child-8", "0x152D02C7E14AF6800000", "0xafa26683d9f2821ef019566be76afb917d89869857e6b52ab9fdcdc66540299010e6442a7aaa8b51f4b44c8dadb79e2a42a0699a9d9c510e8333ead6833438131b"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_joinChildChain","params":["0x5CE010Bf008Ba976Dd80Ed968a2f916190Cf9b4f","5CCB45F727A7075C9336DF357A3610DD884FD97E64FFB51EED30890B8B3519E36D1C211A7BC1335C09CE654779328F1D01D997C1B2C5F9D196AD67FA5AF7A00273CED363C50D8F12B4EA096AFB859D6311C63C910752D41C0532C2D2654DCA863F7D56B2B9C33E0E7A5A0349F6B4FC20AE15526C5463F11D76FA92AB183ECEBE", "pchain-child-8", "0x152D02C7E14AF6800000", "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73"],"id":1}'
 
 // Result
 {
@@ -253,6 +253,41 @@ params: [
 ```js
 // Request
 curl -X POST --data '{"jsonrpc":"2.0","method":"chain_withdrawFromMainChain","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "0x3F870857A3E0E3800000", "pchain_child_0", "0x6ff2ac4bb53ef7907bef3219eb3f2684b66df8a22048a80270960f9671ed0007"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xdacc81..."
+}
+```
+
+***
+
+#### chain_signAddress
+
+Sign the Address with BLS Private Key, return the BLS Signature to proof you are the owner of the BLS Public Key
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - Address which will be signed
+2. `privateKey`: hex string, 32 Bytes - BLS Private Key
+
+```js
+params: [
+   "0x5CE010Bf008Ba976Dd80Ed968a2f916190Cf9b4f",
+   "0xAABE2EF0619411AE86CBB1D74286A1C5A69DD6AE3FD1D7738DD5A6AEA825EAB6"
+]
+```
+
+##### Returns
+
+`DATA`, 64 Bytes - the BLS Signature for the Address
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_signAddress","params":["0x5CE010Bf008Ba976Dd80Ed968a2f916190Cf9b4f", "0xAABE2EF0619411AE86CBB1D74286A1C5A69DD6AE3FD1D7738DD5A6AEA825EAB6"],"id":1}'
 
 // Result
 {
