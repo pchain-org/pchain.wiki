@@ -302,17 +302,17 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"chain_signAddress","params":["0x
 
 #### tdm_voteNextEpoch
 
-vote the next epoch
+Send hash of Vote for the next epoch
 
 ##### Parameters
 
-1. `from`, address - the address who triggers the action
-2. `voteHash`, hex string - hash of the vote
+1. `from`: address, 20 Bytes - the address who triggers the action
+2. `voteHash`: hex string, 32 Bytes - hash of the vote. (How to get the vote hash, use Keccak-256 (not the standardized SHA3-256) example: keccak256(from + pubkey + amount + salt) )
 
 ```js
 params: [
    "0xB3544059698177F14968D29A25AFD0D6D65F4534",
-   "0x123456..."
+   "0xa394508546db4256283598119da9638fdb62655572722c6e2abea5f150512f2d"
 ]
 ```
 
@@ -337,23 +337,24 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_voteNextEpoch","params":["0x
 
 #### tdm_revealVote
 
-reveal the vote
+Reveal the vote, the content of vote should matched with the hash which provided in tdm_voteNextEpoch
 
 ##### Parameters
 
-1. `from`, address - the address who triggers the action
-2. `pubkey`, string - Public Key who triggers the action
-3. `amount`, hex string - the amount of vote
-4. `salt`, string - salt string
+1. `from`: address, 20 Bytes - the address who triggers the action
+2. `pubkey`: hex string, 128 Bytes - the BLS Public Key who triggers the action
+3. `amount`: hex string - the amount of vote
+4. `salt`: string - salt string
+5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [chain_signAddress](#chain_signAddress))
 
 ##### Returns
 
-`hash`, string - the transaction hash
+`hash`, hex string - the transaction hash
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_revealVote","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "0x152D02C7E14AF6800000", "tlas"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_revealVote","params":["0xB3544059698177F14968D29A25AFD0D6D65F4534", "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1", "0x152D02C7E14AF6800000", "tlas", "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73"],"id":1}'
 
 // Result
 {
