@@ -4,6 +4,7 @@ Default url is http://localhost:6969
 
 JSON-RPC methods:
 
+**Chain RPC**
 * [chain_createChildChain](#chain_createchildchain)
 * [chain_joinChildChain](#chain_joinchildchain)
 * [chain_depositInMainChain](#chain_depositinmainchain)
@@ -12,9 +13,9 @@ JSON-RPC methods:
 * [chain_withdrawFromMainChain](#chain_withdrawfrommainchain)
 * [chain_signAddress](#chain_signAddress)
 
+**Epoch RPC**
 * [tdm_voteNextEpoch](#tdm_votenextepoch)
 * [tdm_revealVote](#tdm_revealvote)
-
 * [tdm_getCurrentEpochNumber](#tdm_getcurrentepochnumber)
 * [tdm_getEpoch](#tdm_getepoch)
 * [tdm_getEpochVote](#tdm_getepochvote)
