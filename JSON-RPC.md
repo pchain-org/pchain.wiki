@@ -10,6 +10,7 @@ JSON-RPC methods:
 * [chain_depositInChildChain](#chain_depositinchildchain)
 * [chain_withdrawFromChildChain](#chain_withdrawfromchildchain)
 * [chain_withdrawFromMainChain](#chain_withdrawfrommainchain)
+* [chain_signAddress](#chain_signAddress)
 
 * [tdm_voteNextEpoch](#tdm_votenextepoch)
 * [tdm_revealVote](#tdm_revealvote)
