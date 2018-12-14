@@ -289,13 +289,13 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"chain_signAddress","params":["0x5CE010Bf008Ba976Dd80Ed968a2f916190Cf9b4f", "0xAABE2EF0619411AE86CBB1D74286A1C5A69DD6AE3FD1D7738DD5A6AEA825EAB6"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"chain_signAddress","params":["0xFD6AA07FF92907886B10B8E8863DDF8BA1902109", "0xA1BCB0033FC989D34026EED71AE6C57004CF1FBDC520ABF112B13FF7C03B62C6"],"id":1}'
 
 // Result
 {
   "id":1,
   "jsonrpc": "2.0",
-  "result": "0xdacc81..."
+  "result": "0x64ad80a3741c7d0f2a9e879906b61464d98797c13c7d1e316928f67b44fbde3a69ededf8424eb178fe16222a1cb18c3ca5bebd8cad75dff8f88e31e282e3df6c"
 }
 ```
 
