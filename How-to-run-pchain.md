@@ -11,12 +11,12 @@ How to run pchain
 
     mkdir /home/ubuntu/pchain/.pchain
 
-    Download Script Files Path: https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip
-    -------------------------
+    Download Script Files Path: [pchain_init_dirs](https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain-init_dirs.zip)
+
     Use the above files to join the Pchain main network.
 
-    Build and start pchain: https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain
-    -------------------------
+    Build and start pchain: [Build-and-start-pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
+
 
 2. init the blockchain
 
@@ -68,6 +68,8 @@ you can also attach to console with command
     ./bin/pchain attach .pchain/pchain/geth.ipc
 
 for more detail please check on following website:
-	https://github.com/pchain-org/wiki/wiki/JSON-RPC
-	https://github.com/pchain-org/pchain-cli/wiki/JSON-RPC
+
+https://github.com/pchain-org/wiki/wiki/JSON-RPC
+
+https://github.com/pchain-org/pchain-cli/wiki/JSON-RPC
 	
