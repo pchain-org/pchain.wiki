@@ -69,7 +69,7 @@ you can also attach to console with command
 
 for more detail please check on following website:
 
-https://github.com/pchain-org/wiki/wiki/JSON-RPC
+https://github.com/pchain-org/pchain/wiki/JSON-RPC
 
 https://github.com/pchain-org/pchain-cli/wiki/JSON-RPC
 	
