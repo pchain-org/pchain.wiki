@@ -4,13 +4,17 @@ How to run pchain
 1. create dirs
 
     mkdir /home/ubuntu/pchain
+
     mkdir /home/ubuntu/pchain/bin
+
     mkdir /home/ubuntu/pchain/log
+
     mkdir /home/ubuntu/pchain/.pchain
 	
 	Download Script Files Path: https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip
 	-------------------------
 	Use the above files to join the Pchain main network.	
+
 	Build and start pchain: https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain
 	-------------------------
 
