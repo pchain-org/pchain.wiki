@@ -475,7 +475,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getNextEpochVote","params":[
 
 ***
 
-#### tdm_getNextEpochValidator
+#### tdm_getNextEpochValidators
 
 Returns the validators of the next epoch based on the votes
 
