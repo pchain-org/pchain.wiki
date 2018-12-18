@@ -19,6 +19,7 @@ JSON-RPC methods:
 * [tdm_getCurrentEpochNumber](#tdm_getcurrentepochnumber)
 * [tdm_getEpoch](#tdm_getepoch)
 * [tdm_getNextEpochVote](#tdm_getnextepochvote)
+* [tdm_getNextEpochValidators](#tdm_getnextepochvalidators)
 
 * [eth_getBalance](#eth_getbalance)
 
@@ -469,6 +470,39 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getNextEpochVote","params":[
       }
     ]
   }
+}
+```
+
+***
+
+#### tdm_getNextEpochValidator
+
+Returns the validators of the next epoch based on the votes
+
+##### Parameters
+
+none
+
+##### Returns
+
+`result`, DATA - validators of the next epoch, such as address, public key, voting power
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getNextEpochValidators","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        {
+            "address": "0xf4050fe211a5d819fb191a429474f30a00615cf9",
+            "public_key": "00B64CC58F49BC1BCE9EE5794F85E6858B88B2AEB9E3B6CB4C4EDC5AFB3597D901187D70975C9A26C52908C9DC4D1334935D33FC18D89A3E858598A4D6C128E165AE684629B5D3595E00CC6D402340DCB60664A9BEFA24FE44CEDAF9A505550D7430CC66C0FE4B6931518DAEA6F639B2BC6A7537D8B68F78A45EF0E9C19ACE82",
+            "voting_power": 200
+        }
+    ]
 }
 ```
 
