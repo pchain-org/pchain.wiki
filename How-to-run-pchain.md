@@ -15,7 +15,7 @@ How to run pchain
 
     Build and start pchain: [Build-and-start-pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
 
-    Use the above files to join the Pchain main network.
+    Use the above files to join the Pchain main network:
 
     Use the files in zip to replace 3 files as below in the local folder named pchain
 
