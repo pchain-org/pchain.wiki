@@ -17,13 +17,13 @@ How to run pchain
 
     Use the above files to join the Pchain main network.
 
-   Use the files in zip to replace 3 files as below in the local folder named pchain
+    Use the files in zip to replace 3 files as below in the local folder named pchain
 
-   1) .pchain/static-nodes.json
+    1).pchain/static-nodes.json
 
-   2) .pchain/pchain/genesis.json
+    2).pchain/pchain/genesis.json
 
-   3).pchain/pchain/eth_genesis.json
+    3).pchain/pchain/eth_genesis.json
 
 2. init the blockchain
 
