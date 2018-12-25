@@ -27,6 +27,10 @@ and then init pchain with eth_genesis.json，
 
     ./bin/pchain -datadir .pchain init .pchain/pchain/eth_genesis.json
 
+
+
+
+
     Download Script Files Path: [pchain_init_dirs](https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip)
 
     Build and start pchain: [Build-and-start-pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
@@ -40,6 +44,7 @@ and then init pchain with eth_genesis.json，
     2).pchain/pchain/genesis.json
 
     3).pchain/pchain/eth_genesis.json
+
 
 
 3. start pchain
