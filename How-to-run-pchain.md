@@ -29,8 +29,7 @@ and then init pchain with eth_genesis.json，
 
 
 
-
-
+3.  Join Pchain main network
     Download Script Files Path: [pchain_init_dirs](https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip)
 
     Build and start pchain: [Build-and-start-pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
@@ -47,7 +46,7 @@ and then init pchain with eth_genesis.json，
 
 
 
-3. start pchain
+4. start pchain
 
 create /home/ubuntu/pchain/run_pchain.sh with following lines:
 
@@ -63,7 +62,7 @@ and then run this file
 
 	tail -f log/pchain.log
 
-4. check
+5. check
 
 wait a few minutes and send rpc to pchain node with command
 
