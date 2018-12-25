@@ -1,6 +1,6 @@
 Smart Contract In PCHAIN
 
-1.PCHAIN RPC API :  http://api.pchain.live:6969/child_0
+1.PCHAIN RPC API 
 
 2.PCHAIN Smart Contract Language: Solidity Language 
 
