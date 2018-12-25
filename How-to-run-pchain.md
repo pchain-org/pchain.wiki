@@ -33,8 +33,6 @@ and then init pchain with eth_genesis.json，
 
     Download Script Files Path: [pchain_init_dirs](https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip)
 
-    Build and start pchain: [Build-and-start-pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
-
     Use the above files to join the Pchain main network:
 
     Use the files in zip to replace 3 files as below in the local folder named pchain
