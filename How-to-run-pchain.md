@@ -14,21 +14,7 @@ How to run pchain
     Download Script Files Path: [pchain_init_dirs](https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip)
 
 
-2. init the blockchain
-
-in pchain dir, run following cmds
-
-    ./bin/pchain --datadir .pchain init_eth_genesis "{10000000000000000000000000000000000, 100}"
-
-this command will create eth_genesis.json, priv_validator.json and some other files in ".pchain" dir
-
-and then init pchain with eth_genesis.json，
-
-    ./bin/pchain -datadir .pchain init .pchain/pchain/eth_genesis.json
-
-
-
-3.  Join Pchain main network
+2.  Join Pchain main network
 
     Download Script Files Path: [pchain_init_dirs](https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip)
 
@@ -42,7 +28,9 @@ and then init pchain with eth_genesis.json，
 
     3).pchain/pchain/eth_genesis.json
 
+    init pchain with eth_genesis.json
 
+    ./bin/pchain -datadir .pchain init .pchain/pchain/eth_genesis.json
 
 4. start pchain
 
