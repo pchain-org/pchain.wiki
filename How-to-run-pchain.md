@@ -39,7 +39,7 @@ create /home/ubuntu/pchain/run_pchain.sh with following lines:
 
     #!/bin/bash
 
-/home/ubuntu/pchain/bin/pchain --datadir=/home/ubuntu/pchain/.pchain --networkid=10000 --port=30201 --rpc --rpcport=6969 --rpcaddr=0.0.0.0 --rpccorsdomain=* --rpcapi=db,eth,net,web3,admin,tdm,miner,personal,chain,txpool --targetgaslimit=97123880000 --mine --syncmode "full" --gcmode=archive --verbosity=4 > /home/ubuntu/pchain/log/pchain.log 2>&1 &
+/home/ubuntu/pchain/bin/pchain --datadir=/home/ubuntu/pchain/.pchain --networkid=10000 --port=30201 --rpc --rpcport=6969 --rpcaddr=0.0.0.0 --rpccorsdomain=* --rpcapi=db,eth,net,web3,admin,tdm,miner,personal,chain,txpool --targetgaslimit=97123880000 --syncmode "full" --gcmode=archive --verbosity=4 > /home/ubuntu/pchain/log/pchain.log 2>&1 &
 
 and then run this file 
 
