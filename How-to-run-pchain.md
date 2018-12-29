@@ -13,7 +13,6 @@ How to run pchain
 
     Download Script Files Path: [pchain_init_dirs](https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip)
 
-    Build and start pchain: [Build-and-start-pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
 
 2. init the blockchain
 
