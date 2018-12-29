@@ -28,10 +28,10 @@ How to run pchain
     
     init pchain with eth_genesis.json
 
+    cd home/ubuntu/pchain 
 
-    cd home/ubuntu/pchain
-
-    ./bin/pchain -datadir .pchain init .pchain/pchain/eth_genesis.json
+    ./bin/pchain -datadir .pchain init .pchain/pchain/eth_genesis.json 
+    
 
 4. start pchain
 
