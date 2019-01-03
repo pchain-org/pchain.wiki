@@ -13,7 +13,7 @@ How to run pchain
 
     Download Script Files Path: [pchain_init_dirs](https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip)
 
-    Install Command Line: [Install-pchain](https://github.com/pchain-org/pchain/wiki/Install-pchain)
+    Install Command Line: [Install-Pchain](https://github.com/pchain-org/pchain/wiki/Install-Pchain)
 
     ./install_pchain.sh 
 
