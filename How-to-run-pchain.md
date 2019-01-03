@@ -15,7 +15,7 @@ How to run pchain
 
     Install Command Line: [Install-pchain](https://github.com/pchain-org/pchain/wiki/Install-pchain)
 
-    ./install_pchain.sh 
+    ./pchain/install_pchain.sh 
 
 2.  Join Pchain main network
 
