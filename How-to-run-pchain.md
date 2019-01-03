@@ -1,4 +1,6 @@
 
+The test network has been upgraded and the connection needs to be redeployed!
+
 How to run pchain
 -------------------------
 1. create dirs
