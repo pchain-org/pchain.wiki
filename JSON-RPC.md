@@ -304,7 +304,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"chain_signAddress","params":["0x
 
 #### tdm_voteNextEpoch
 
-Send hash of Vote for the next epoch
+Send hash of Vote for the next epoch (The valid window for this vote is between 75% - 85% of current epoch time, to know the detail block height, use tdm_getEpoch)
 
 ##### Parameters
 
@@ -339,7 +339,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_voteNextEpoch","params":["0x
 
 #### tdm_revealVote
 
-Reveal the vote, the content of vote should matched with the hash which provided in tdm_voteNextEpoch
+Reveal the vote, the content of vote should matched with the hash which provided in tdm_voteNextEpoch (The valid window for this vote is between 85% - 95% of current epoch time, to know the detail block height, use tdm_getEpoch)
 
 ##### Parameters
 
