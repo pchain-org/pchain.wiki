@@ -36,7 +36,7 @@ How to run pchain
 
     `cd home/ubuntu/pchain `
 
-    `./bin/pchain -datadir .pchain init .pchain/pchain/eth_genesis.json` 
+    `./bin/pchain --datadir .pchain init .pchain/pchain/eth_genesis.json` 
     
 
 4. start pchain
