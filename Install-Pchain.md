@@ -4,7 +4,7 @@ cd
 
 wget https://s3.us-east-2.amazonaws.com/download.pchain.org/pchain_init_dirs.zip
 
-sudo apt-get install zip
+apt-get install zip
 
 unzip pchain_init_dirs.zip
 
