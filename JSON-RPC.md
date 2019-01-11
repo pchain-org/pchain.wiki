@@ -532,7 +532,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST -H "Content-Type:application/json" --data  '{"jsonrpc":"2.0","method":"eth_getBalance","params":["0x407d73d8a49eeb85d32cf465507dd71d507100c1", 100],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBalance","params":["0x407d73d8a49eeb85d32cf465507dd71d507100c1", 100],"id":1}'
 
 // Result
 {
