@@ -28,9 +28,6 @@
       --gcmode value                    Blockchain garbage collection mode ("full", "archive") (default: "full")
       --ethstats value                  Reporting URL of a ethstats service (nodename:secret@host:port)
       --identity value                  Custom node name
-      --lightserv value                 Maximum percentage of time allowed for serving LES requests (0-90) (default: 0)
-      --lightpeers value                Maximum number of LES client peers (default: 100)
-      --lightkdf                        Reduce key-derivation RAM & CPU usage at some expense of KDF strength
 
     TRANSACTION POOL OPTIONS:
       --txpool.nolocals            Disables price exemptions for locally submitted transactions
