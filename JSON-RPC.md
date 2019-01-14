@@ -28,7 +28,7 @@ JSON-RPC methods:
 * [del_cancelCandidate](#del_cancelCandidate)
 
 **PChain Utility RPC**
-* [eth_getFullBalance](#eth_getbalance)
+* [eth_getFullBalance](#eth_getFullBalance)
 
 
 ***
