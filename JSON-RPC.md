@@ -46,8 +46,7 @@ Send an application of Child Chain Creation, save the application into the Chain
 4. `minDepositAmount`, hex string - Minimum Deposit PAI of the new Child Chain
 5. `startBlock`, hex string - Start Block height for launch child chain
 6. `endBlock`, hex string - End Block height for launch child chain
-7. `gas`, hex string - gas limit from the request
-8. `gasPrice`, hex string - gas price from the request
+7. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
@@ -90,8 +89,7 @@ Send a request to Join the child chain, save the Join Application into the Chain
 3. `chainId`: string - child chain id
 4. `depositAmount`: hex string - Amount of the Deposit PAI to join the Child Chain
 5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [chain_signAddress](#chain_signAddress))
-6. `gas`: hex string - (optional, default: 21000) gas limit from the request
-7. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
+6. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
@@ -131,8 +129,7 @@ Deposit from the main chain to child chain (step 1). Should be used with chain_d
 1. `from`, address - the address who triggers the action
 2. `chainId`, string - child chain id
 3. `amount`, hex string - amount of PAI to deposit
-4. `gas`, hex string - gas limit from the request
-5. `gasPrice`, hex string - gas price from the request
+4. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
@@ -206,8 +203,7 @@ Withdraw from child chain to the main chain (step 1). Should be used with chain_
 
 1. `from`, address - the address who triggers the action
 2. `amount`, hex string - amount of PAI to withdraw
-3. `gas`, hex string - gas limit from the request
-4. `gasPrice`, hex string - gas price from the request
+3. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
@@ -317,6 +313,7 @@ Send hash of Vote for the next epoch (The valid window for this vote is between 
 
 1. `from`: address, 20 Bytes - the address who triggers the action
 2. `voteHash`: hex string, 32 Bytes - hash of the vote. (How to get the vote hash, use Keccak-256 (not the standardized SHA3-256) example: keccak256(from + pubkey + amount + salt) )
+3. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
@@ -355,6 +352,7 @@ Reveal the vote, the content of vote should matched with the hash which provided
 3. `amount`: hex string - the amount of vote
 4. `salt`: string - salt string
 5. `signature`: hex string, 64 Bytes - the signature of From Address, signed by BLS Private Key. (How to sign, see [chain_signAddress](#chain_signAddress))
+6. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ##### Returns
 
@@ -515,37 +513,210 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"tdm_getNextEpochValidators","par
 
 ***
 
-#### eth_getBalance
+#### del_delegate
 
-Returns the balance of the account of given address.
+Create a new transaction to Delegate your balance to Candidate
 
 ##### Parameters
 
-1. `DATA`, 20 Bytes - address to check for balance.
-2. QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending"
+1. `from`: address, 20 Bytes - the address who triggers the action
+2. `candidate`: address, 20 Bytes - the address of candidate
+3. `amount`: hex string - Amount of the Delegate PAI 
+4. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
-   '0x407d73d8a49eeb85d32cf465507dd71d507100c1',
-   100
+   "0x1529FA43D9F7FE958662F7200739CDC3EC2666C7",
+   "0xd833b6738285f4a50cf42cf1a40c4000256589d4",
+   "0x10000"
 ]
 ```
 
 ##### Returns
 
-`QUANTITY` - integer of the current balance in p-wei.
-
+`hash`, hex string - the transaction hash
 
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBalance","params":["0x407d73d8a49eeb85d32cf465507dd71d507100c1", 100],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"del_delegate","params":["0x1529FA43D9F7FE958662F7200739CDC3EC2666C7","0xd833b6738285f4a50cf42cf1a40c4000256589d4", "0x10000"],"id":1}'
 
 // Result
 {
   "id":1,
   "jsonrpc": "2.0",
-  "result": "0x0234c8a3397aab58" // 158972490234375000
+  "result": "0xadef13..."
 }
 ```
 
+***
+
+#### del_cancelDelegate
+
+Create a new transaction to Cancel your Delegation from Candidate
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - the address who triggers the action
+2. `candidate`: address, 20 Bytes - the address of candidate
+3. `amount`: hex string - Amount of the Delegate PAI 
+4. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
+
+```js
+params: [
+   "0x1529FA43D9F7FE958662F7200739CDC3EC2666C7",
+   "0xd833b6738285f4a50cf42cf1a40c4000256589d4",
+   "0x10000"
+]
+```
+
+##### Returns
+
+`hash`, hex string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"del_cancelDelegate","params":["0x1529FA43D9F7FE958662F7200739CDC3EC2666C7","0xd833b6738285f4a50cf42cf1a40c4000256589d4", "0x10000"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xadef13..."
+}
+```
+
+***
+
+#### del_applyCandidate
+
+Create a new transaction to become a Candidate (with specific security deposit and commission fee rate)
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - the address who triggers the action
+2. `securityDeposit`: hex string - Amount of the security deposit PAI (minimum 10,000 PAI)
+3. `commission`: integer - the commission fee percentage of each Block Reward be charged to proxied de, when Candidate become a Validator (between 0 - 100)
+4. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
+
+```js
+params: [
+   "0xd833b6738285f4a50cf42cf1a40c4000256589d4",
+   "0x152d02c7e14af6800000",
+   10
+]
+```
+
+##### Returns
+
+`hash`, hex string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"del_applyCandidate","params":["0xd833b6738285f4a50cf42cf1a40c4000256589d4", "0x10000", 10],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xadef13..."
+}
+```
+
+***
+
+#### del_cancelCandidate
+
+Create a new transaction to cancel the Candidate qualification, if the address has deposited proxied balance, it will be refund at the end of epoch, otherwise will be refund immediately
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - the address who triggers the action
+2. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
+
+```js
+params: [
+   "0xd833b6738285f4a50cf42cf1a40c4000256589d4"
+]
+```
+
+##### Returns
+
+`hash`, hex string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"del_cancelCandidate","params":["0xd833b6738285f4a50cf42cf1a40c4000256589d4"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xadef13..."
+}
+```
+
+***
+
+#### eth_getFullBalance
+
+Returns the overall balance of the account of given address.
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - address to check for balance.
+2. `blockNumber`: QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending"
+3. `fullProxied`: Boolean - If true it returns the full detail proxied object under this address
+
+```js
+params: [
+   '0xd833b6738285f4a50cf42cf1a40c4000256589d4',
+   'latest',
+   true
+]
+```
+
+##### Returns
+
+`balance`: QUANTITY - integer of the current balance in p-wei.
+`delegateBalance`: QUANTITY - total delegate balance in p-wei to other address
+`depositBalance`: QUANTITY - deposit balance in p-wei for Validator Stake
+`depositProxiedBalance`: QUANTITY - total deposit proxied balance in p-wei for Validator Stake
+`pendingRefundBalance`: QUANTITY - total pending refund balance in p-wei which will be return to delegate at the end of Current Epoch
+`proxiedBalance`: QUANTITY - total proxied balance in p-wei delegate from other address
+`proxied_detail`: Object - detail record of each address's proxied data, including proxied balance, deposit proxied balance and pending refund balance 
+
+##### Example
+```js
+// Request
+curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getBalance","params":["0xd833b6738285f4a50cf42cf1a40c4000256589d4", 100],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "balance": "0x1000eadf9",
+        "delegateBalance": "0x152d02c7e14af6800000",
+        "depositBalance": "0x0",
+        "depositProxiedBalance": "0x0",
+        "pendingRefundBalance": "0x0",
+        "proxiedBalance": "0x152d02c7e14af680b000",
+        "proxied_detail": {
+            "0x1529fa43d9f7fe958662f7200739cdc3ec2666c7": {
+                "ProxiedBalance": "0xb000",
+                "DepositProxiedBalance": "0x0",
+                "PendingRefundBalance": "0x0"
+            },
+            "0xd833b6738285f4a50cf42cf1a40c4000256589d4": {
+                "ProxiedBalance": "0x152d02c7e14af6800000",
+                "DepositProxiedBalance": "0x0",
+                "PendingRefundBalance": "0x0"
+            }
+        }
+    }
+}
+```
