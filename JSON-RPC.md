@@ -21,7 +21,14 @@ JSON-RPC methods:
 * [tdm_getNextEpochVote](#tdm_getnextepochvote)
 * [tdm_getNextEpochValidators](#tdm_getnextepochvalidators)
 
-* [eth_getBalance](#eth_getbalance)
+**Delegation RPC**
+* [del_delegate](#del_delegate)
+* [del_cancelDelegate](#del_cancelDelegate)
+* [del_applyCandidate](#del_applyCandidate)
+* [del_cancelCandidate](#del_cancelCandidate)
+
+**PChain Utility RPC**
+* [eth_getFullBalance](#eth_getbalance)
 
 
 ***
