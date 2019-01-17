@@ -6,5 +6,5 @@
 
 **How to become Validator**
 * [Jonin Testnet](https://github.com/pchain-org/pchain/blob/master/docs/Pchain_join_main_network.pdf)
-* [How to become Validator]()
+* [Vote and Reveal Vote for Validator](https://github.com/pchain-org/pchain/blob/master/docs/Vote_and_Reveal_Vote_for_Validator.pdf)
  
