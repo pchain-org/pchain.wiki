@@ -3,7 +3,7 @@
 - [Build and start pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
 - [Run pchain In Docker](https://github.com/pchain-org/pchain/wiki/Run-PChain-in-Docker)
 - [Run pchain with scripts](https://github.com/pchain-org/pchain/wiki/Run-pchain-with-scripts)
-- [Pchain Help](https://github.com/pchain-org/pchain/wiki/Pchain-Help)
+- [Pchain Public Test](https://github.com/pchain-org/pchain/wiki/PCHAIN-Public-Test)
 
 
 **Developer Guide**
