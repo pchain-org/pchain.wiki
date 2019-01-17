@@ -521,14 +521,14 @@ Create a new transaction to Delegate your balance to Candidate
 
 1. `from`: address, 20 Bytes - the address who triggers the action
 2. `candidate`: address, 20 Bytes - the address of candidate
-3. `amount`: hex string - Amount of the Delegate PAI 
+3. `amount`: hex string - Amount of the Delegate PAI (minimum 1,000 PAI)
 4. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
    "0x1529FA43D9F7FE958662F7200739CDC3EC2666C7",
    "0xd833b6738285f4a50cf42cf1a40c4000256589d4",
-   "0x10000"
+   "0x3635c9adc5dea00000" // 1000 e+18
 ]
 ```
 
@@ -539,7 +539,7 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST --data '{"jsonrpc":"2.0","method":"del_delegate","params":["0x1529FA43D9F7FE958662F7200739CDC3EC2666C7","0xd833b6738285f4a50cf42cf1a40c4000256589d4", "0x10000"],"id":1}'
+curl -X POST --data '{"jsonrpc":"2.0","method":"del_delegate","params":["0x1529FA43D9F7FE958662F7200739CDC3EC2666C7","0xd833b6738285f4a50cf42cf1a40c4000256589d4", "0x3635c9adc5dea00000"],"id":1}'
 
 // Result
 {
@@ -597,13 +597,13 @@ Create a new transaction to become a Candidate (with specific security deposit a
 
 1. `from`: address, 20 Bytes - the address who triggers the action
 2. `securityDeposit`: hex string - Amount of the security deposit PAI (minimum 10,000 PAI)
-3. `commission`: integer - the commission fee percentage of each Block Reward be charged to proxied de, when Candidate become a Validator (between 0 - 100)
+3. `commission`: integer - the commission fee percentage of each Block Reward be charged from delegator, when Candidate become a Validator (between 0 - 100)
 4. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
 params: [
    "0xd833b6738285f4a50cf42cf1a40c4000256589d4",
-   "0x152d02c7e14af6800000",
+   "0x21e19e0c9bab2400000", // 10,000 e+18
    10
 ]
 ```
