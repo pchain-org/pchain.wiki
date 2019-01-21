@@ -1,3 +1,9 @@
+Create install.sh
+```
+sudo touch install.sh
+```
+Content：
+
 ```
 #!/bin/bash
 
