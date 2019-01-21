@@ -2,7 +2,7 @@ Create install.sh
 ```
 sudo touch install.sh
 ```
-Content：
+Install Script：
 
 ```
 #!/bin/bash
