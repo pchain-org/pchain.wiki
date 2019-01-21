@@ -1,3 +1,4 @@
+```
 #!/bin/bash
 
 cd 
@@ -23,3 +24,4 @@ chmod +x run_pchain.sh
 nohup ./run_pchain.sh
 
 tail -f log/pchain.log
+```
