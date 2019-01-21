@@ -25,11 +25,11 @@ How to run pchain
 
     Use the files in zip to replace 3 files as below in the local folder named pchain
 
-     pchain/.pchain/static-nodes.json
+     1)pchain/.pchain/static-nodes.json
 
-     pchain/.pchain/pchain/genesis.json
+     2)pchain/.pchain/pchain/genesis.json
 
-     pchain/.pchain/pchain/eth_genesis.json
+     3)pchain/.pchain/pchain/eth_genesis.json
 
     
     init pchain with eth_genesis.json
