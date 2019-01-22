@@ -1,4 +1,4 @@
-Create install.sh
+## Create
 ```
 touch install.sh
 
@@ -6,7 +6,7 @@ chmod +x install.sh
 
 ./install.sh
 ```
-Install Script：
+## Copy install Script
 
 ```
 #!/bin/bash
@@ -27,6 +27,6 @@ nohup ./run_pchain.sh
 tail -f log/pchain.log
 ```
 
-Open the script file with vi and enter it in command mode
+# Open the script file with vi and enter it in command mode# 
 
 set ff=unix
