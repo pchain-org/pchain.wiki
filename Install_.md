@@ -1,8 +1,8 @@
 Create install.sh
 ```
-sudo touch install.sh
+touch install.sh
 
-sudo ./install.sh
+./install.sh
 ```
 Install Script：
 
