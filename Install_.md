@@ -24,7 +24,6 @@ chmod +x run_pchain.sh
 cp -r .pchainDevAccount/pchain/priv_validator.json .pchain/pchain
 cp -r .pchainDevAccount/pchain/keystore/UTC--* .pchain/pchain/keystore/
 nohup ./run_pchain.sh
-tail -f log/pchain.log
 ```
 
 Open the script file with vi and enter it in command mode
