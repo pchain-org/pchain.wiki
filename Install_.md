@@ -27,6 +27,6 @@ nohup ./run_pchain.sh
 tail -f log/pchain.log
 ```
 
-Open the script file with VI and enter it in command mode
+Open the script file with vi and enter it in command mode
 
 set ff=unix
