@@ -12,14 +12,17 @@ wget https://github.com/pchain-org/pchain/releases/download/pre-release/pchain_i
 apt-get install zip
 unzip pchain_init_dirs.zip
 mv pchain_init_dirs/pchain .
+#rmdir pchain_init_dirs/
 cd pchain/
+find . -name '*.sh' | xargs chmod +x
 chmod +x bin/pchain
 ./bin/pchain -datadir .pchain init .pchain/pchain/eth_genesis.json
-chmod +x run_pchain.sh
+chmod -R 777 .pchain/*
 ./bin/pchain -datadir .pchainDevAccount init_eth_genesis "{10000000000000000000000000000000000, 100}"
+chmod -R 777 .pchainDevAccount/*
 cp -r .pchainDevAccount/pchain/priv_validator.json .pchain/pchain
-cp -r .pchainDevAccount/pchain/keystore/UTC--* .pchain/pchain/keystore/
-nohup ./run_pchain.sh
+cp -r .pchainDevAccount/pchain/keystore .pchain/pchain/
+./run_pchain.sh
 ```
 ## Run install.sh
 ```
