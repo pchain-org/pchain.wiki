@@ -18,6 +18,9 @@ cd pchain/
 chmod +x bin/pchain
 ./bin/pchain -datadir .pchain init .pchain/pchain/eth_genesis.json
 chmod +x run_pchain.sh
+./bin/pchain -datadir .pchainDevAccount init_eth_genesis "{10000000000000000000000000000000000, 100}"
+cp -r .pchainDevAccount/pchain/priv_validator.json .pchain/pchain
+cp -r .pchainDevAccount/pchain/keystore/UTC--* .pchain/pchain/keystore/
 nohup ./run_pchain.sh
 tail -f log/pchain.log
 ```
