@@ -1,12 +1,9 @@
-## Create
+## Create install.sh
 ```
 touch install.sh
-
-chmod +x install.sh
-
-./install.sh
 ```
-## Copy install Script
+
+## The content of install.sh is
 
 ```
 #!/bin/bash
@@ -25,7 +22,14 @@ cp -r .pchainDevAccount/pchain/priv_validator.json .pchain/pchain
 cp -r .pchainDevAccount/pchain/keystore/UTC--* .pchain/pchain/keystore/
 nohup ./run_pchain.sh
 ```
+## Run install.sh
+```
+chmod +x install.sh
 
-Open the script file with vi and enter it in command mode
+./install.sh
+```
 
+In case there is format issue, set format to unix with vi
+```
 :set ff=unix
+```
