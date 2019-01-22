@@ -12,7 +12,6 @@ wget https://github.com/pchain-org/pchain/releases/download/pre-release/pchain_i
 apt-get install zip
 unzip pchain_init_dirs.zip
 mv pchain_init_dirs/pchain .
-rmdir pchain_init_dirs/
 cd pchain/
 chmod +x bin/pchain
 ./bin/pchain -datadir .pchain init .pchain/pchain/eth_genesis.json
