@@ -2,6 +2,8 @@ Create install.sh
 ```
 touch install.sh
 
+chmod +x install.sh
+
 ./install.sh
 ```
 Install Script：
