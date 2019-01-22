@@ -28,4 +28,4 @@ nohup ./run_pchain.sh
 
 Open the script file with vi and enter it in command mode
 
-set ff=unix
+:set ff=unix
