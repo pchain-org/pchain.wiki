@@ -1,9 +1,8 @@
 ### Note:
 1. After installation, the test network has been successfully connected.
 
-2. To facilitately participate in validator voting,command"pchain/.pchain/pchain/priv_validator.json" is used to create a default address.
-
-
+2. To facilitately participate in validator voting,
+   command "pchain/.pchain/pchain/priv_validator.json" is used to create a default address.
 
 The default address has no balance, get free tPAI via https://testnet.pchain.org/vfaucet.html
 
