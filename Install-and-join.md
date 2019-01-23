@@ -4,7 +4,7 @@
 2. To facilitately participate in validator voting,
    command "pchain/.pchain/pchain/priv_validator.json" is used to create a default address.
 
-The default address has no balance, get free tPAI via https://testnet.pchain.org/vfaucet.html
+   The default address has no balance, get free tPAI via https://testnet.pchain.org/vfaucet.html
 
 3. When mainnet launched, there will be no default address. Please use your personal address to vote and send transactions.
 
