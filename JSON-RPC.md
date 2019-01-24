@@ -26,6 +26,7 @@ JSON-RPC methods:
 * [del_cancelDelegate](#del_cancelDelegate)
 * [del_applyCandidate](#del_applyCandidate)
 * [del_cancelCandidate](#del_cancelCandidate)
+* [del_checkCandidate](#del_checkCandidate)
 
 **PChain Utility RPC**
 * [eth_getFullBalance](#eth_getFullBalance)
@@ -658,6 +659,46 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
   "result": "0xadef13..."
 }
 ```
+
+***
+
+#### del_checkCandidate
+
+Returns the candidate status of the account of given address.
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - address to check for balance.
+2. `blockNumber`: QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending"
+
+```js
+params: [
+   '0xd833b6738285f4a50cf42cf1a40c4000256589d4',
+   'latest'
+]
+```
+
+##### Returns
+
+1. `candidate`: Boolean - Candidate Flag of the given address
+2. `commission`: QUANTITY - commission percentage of Candidate Address
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"del_checkCandidate","params":["0xd833b6738285f4a50cf42cf1a40c4000256589d4", "latest"],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "candidate": false,
+        "commission": 0
+    }
+}
+```
+
 
 ***
 
