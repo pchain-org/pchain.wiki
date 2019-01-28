@@ -20,11 +20,13 @@ You'll need to use your own programming environments' capabilities (libraries, t
 via HTTP to a Pchain node configured with the above flags and you'll need to speak [JSON-RPC](https://www.jsonrpc.org/specification)
 on all transports. You can reuse the same connection for multiple requests!
 
+When you launch pchain network,you need to add the options '--rpc'.
 ```
 pchain --rpc 
 ```
 
 ### interfacing Pchain nodes with IPC
+After you launch pchain network
 
 ```
 pchain attach <datadir>/pchain.ipc
