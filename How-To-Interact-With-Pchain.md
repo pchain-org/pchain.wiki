@@ -2,7 +2,7 @@ When you start a Pchain node in your servers,you need to interact with Pchain no
 
 There are two ways to interact with Pchain node.
 
-### interfacing Pchain nodes with RPC([CLI Wiki page](https://github.com/pchain-org/pchain/wiki/Command-Line-Options))
+### Interact Pchain Network With RPC([CLI Wiki page](https://github.com/pchain-org/pchain/wiki/Command-Line-Options))
 
 As a developer, sooner rather than later you'll want to start interacting with pchain 
 network via your own programs and not manually through the console. To aid this, Pchain has built-in
@@ -25,7 +25,7 @@ When you launch pchain network,you need to add the options '--rpc'.
 pchain --rpc 
 ```
 
-### interfacing Pchain nodes with IPC
+### Interact Pchain Network With IPC
 After you launch pchain network
 
 ```
