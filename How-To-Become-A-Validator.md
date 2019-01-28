@@ -10,7 +10,7 @@ EPOCH Phase| Operation
 85%~95% | Reveal Vote
 95%~100% | Rotation in order and determine the Validators for next Epoch
 
-## Choose a Way to interact with Pchain(RPC Or IPC)
+## Choose A Way to Interact With Pchain(RPC Or IPC)
 you can read [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain)
 
 ## Get Current Epoch Details
