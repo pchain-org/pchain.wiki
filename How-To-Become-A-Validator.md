@@ -71,9 +71,16 @@ Vote By IPC [tdm.votenextepoch](https://github.com/pchain-org/pweb3/wiki/JavaScr
 
 
 ## Reveal Vote For Next Epoch(reveal_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= reveal_end_block)
-Vote By RPC [tdm_revealvote](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_revealvote)
+Reveal Vote By RPC [tdm_revealvote](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_revealvote)
 
-Vote By IPC [tdm.revealvote](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmrevealvote)
+Reveal Vote By IPC [tdm.revealvote](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmrevealvote)
+
+## Get the next Epoch Validators(reveal_end_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= end_block)
+
+Get By RPC [tdm_getnextepochvalidators](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_getnextepochvalidators)
+
+Get By IPC [tdm.getnextepochvalidators](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmgetcurrentepochnumber)
+
 
 
 
