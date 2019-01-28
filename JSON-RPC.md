@@ -313,7 +313,7 @@ Send hash of Vote for the next epoch (The valid window for this vote is between 
 ##### Parameters
 
 1. `from`: address, 20 Bytes - the address who triggers the action
-2. `voteHash`: hex string, 32 Bytes - hash of the vote. (How to get the vote hash, use Keccak-256 (not the standardized SHA3-256) example: keccak256(from + pubkey + amount + salt) )
+2. `voteHash`: hex string, 32 Bytes - hash of the vote. (How to get the vote hash, use Keccak-256 (not the standardized SHA3-256) example: keccak256(from + pubkey + amount + salt) ),you can get pubkey from 'priv_validator.json' in the datadir directory(Default ~/.pchain on linux).You can get vote hash By Javascript API [web3getvotehash](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3getvotehash)
 3. `gasPrice`: hex string - (optional, default: 1 gwei) gas price from the request
 
 ```js
