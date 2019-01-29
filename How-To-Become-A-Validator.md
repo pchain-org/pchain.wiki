@@ -1,6 +1,6 @@
 Pchain is a blockchain system based on the PDBFT consensus mechanism, which requires regular replacement of Validators to ensure system security.
 
-EPOCH is the update cycle of the Validator, which is about a month.
+EPOCH is the update cycle of the Validator, which is about 30 days.
 
 To become a Pchain's validator, you can participate by voting. The voting is divided into two phases: Vote and Reveal Vote.
 
