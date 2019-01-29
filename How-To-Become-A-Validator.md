@@ -77,6 +77,8 @@ Reveal Vote By IPC [tdm.revealvote](https://github.com/pchain-org/pweb3/wiki/Jav
 
 ## Get the next Epoch Validators(reveal_end_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= end_block)
 
+You can get the validators of the next epoch.
+
 Get By RPC [tdm_getnextepochvalidators](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_getnextepochvalidators)
 
 Get By IPC [tdm.getnextepochvalidators](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmgetcurrentepochnumber)
