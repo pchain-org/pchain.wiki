@@ -13,13 +13,33 @@ EPOCH Phase| Operation
 ## Choose A Way to Interact With Pchain(RPC Or IPC)
 you can read [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain)
 
-## Get Current Epoch Details
-Get the Epoch Details By RPC [tdm_getEpoch](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_getepoch)
+Recommend To Use IPC
+```
+$pchain attach <datadir>/pchain.ipc
 
-Get the Epoch Details By IPC [tdm.getEpoch(currentEpochNumber)](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_getcurrentepochnumber)
+Welcome to the Pchain JavaScript console!
+
+instance: pchain/darwin-amd64/go1.11.4
+coinbase: 0x06cd108ab24d663e465089846cdc9c587960cfb6
+at block: 0 (Thu, 01 Jan 1970 08:00:00 CST)
+datadir: /Users/skykingit/Library/Pchain
+modules: admin:1.0 chain:1.0 debug:1.0 del:1.0 eth:1.0 miner:1.0 personal:1.0 rpc:1.0 tdm:1.0 txpool:1.0 web3:1.0
+>   //use pweb3 Javascript API
+```
+
+[pweb3 Javascript API](https://github.com/pchain-org/pweb3/wiki/JavaScript-API)
+
+
+## Get Current Epoch Details
+Get the Epoch Details By RPC [tdm_getEpoch(currentEpochNumber)](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_getepoch)
+
+Get the Epoch Details By IPC [tdm.getEpoch(currentEpochNumber)](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmgetepoch)
 
 you can get the Epoch Details
 ```javascript
+IPC Console
+>var currentRpochNumber = tdm.getCurrentEpochNumber();
+>tdm.getEpoch(currentRpochNumber);
 {
   end_block: 328584,
   end_time: "0001-01-01T00:00:00Z",
@@ -67,13 +87,36 @@ If you do not have a address for reward, you can run 'pchain account new' to get
 ## Vote For Next Epoch(vote_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_end_block)
 Vote By RPC [tdm_votenextepoch](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_votenextepoch)
 
-Vote By IPC [tdm.votenextepoch](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmvotenextepoch)
+Vote By IPC [tdm.voteNextepoch](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmvotenextepoch)
+
+```javascript
+IPC Console
+>var from = "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109";
+>var voteHash = "0xa394508546db4256283598119da9638fdb62655572722c6e2abea5f150512f2d";
+>tdm.voteNextEpoch(from,voteHash);
+>0xab258f6c0d3cbcf1e8b2735033045147e23db1577917cc6f0c95ee9747aaffcf
+```
+
+You can check transaction status By [gettransactionreceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
 
 
 ## Reveal Vote For Next Epoch(reveal_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= reveal_end_block)
 Reveal Vote By RPC [tdm_revealvote](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_revealvote)
 
-Reveal Vote By IPC [tdm.revealvote](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmrevealvote)
+Reveal Vote By IPC [tdm.revealVote](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmrevealvote)
+
+```javascript
+IPC Console
+>var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
+>var pubkey = "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1";
+>var amount = "0x152D02C7E14AF6800000";
+>var salt = "salt":
+>var signature = "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73";
+>tdm.revealVote(from,voteHash);
+>0xab258f6c0d3cbcf1e8b2735033045147e23db1577917cc6f0c95ee9747aaffcf
+```
+
+You can check transaction status By [getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
 
 ## Get the next Epoch Validators(reveal_end_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= end_block)
 
@@ -81,9 +124,12 @@ You can get the validators of the next epoch.
 
 Get By RPC [tdm_getnextepochvalidators](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_getnextepochvalidators)
 
-Get By IPC [tdm.getnextepochvalidators](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmgetcurrentepochnumber)
+Get By IPC [tdm.getNextEpochValidators](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmgetcurrentepochnumber)
 
-
+```javascript
+IPC Console
+>tdm.getNextEpochValidators();
+```
 
 
 
