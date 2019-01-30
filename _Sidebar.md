@@ -10,7 +10,6 @@
 **Developer Guide**
 - [Command Line Options](https://github.com/pchain-org/pchain/wiki/Command-Line-Options)
 - [JSON RPC](https://github.com/pchain-org/pchain/wiki/JSON-RPC)
-- [Smart Contract In Pchain](https://github.com/pchain-org/pchain/wiki/Smart-Contract-In-Pchain)
 
 **Architecture and Design**
 - [Multi Chain](https://github.com/pchain-org/pchain/wiki/Multi-Chain)
