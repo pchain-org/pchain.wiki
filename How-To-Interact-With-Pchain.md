@@ -21,16 +21,27 @@ via HTTP to a Pchain node configured with the above flags and you'll need to spe
 on all transports. You can reuse the same connection for multiple requests!
 
 When you launch pchain network,you need to add the options '--rpc'.
-```
-pchain --rpc 
+```shell
+$ pchain --rpc 
 ```
 
 ### Interact Pchain Network With IPC
 After you launch pchain network
 
+```shell
+$ pchain attach <datadir>/pchain.ipc
+Welcome to the Pchain JavaScript console!
+
+instance: pchain/darwin-amd64/go1.11.4
+coinbase: 0x06cd108ab24d663e465089846cdc9c587960cfb6
+at block: 0 (Thu, 01 Jan 1970 08:00:00 CST)
+datadir: /Users/skykingit/Library/Pchain
+modules: admin:1.0 chain:1.0 debug:1.0 del:1.0 eth:1.0 miner:1.0 personal:1.0 rpc:1.0 tdm:1.0 txpool:1.0 web3:1.0
+>   //use pweb3 Javascript API
 ```
-pchain attach <datadir>/pchain.ipc
-```
+
+[pweb3 Javascript API](https://github.com/pchain-org/pweb3/wiki/JavaScript-API)
+
 the default data directory (~/.pchain on Linux)
 
 For '--testnet' the data directory (~/.pchain/testnet on Linux)
