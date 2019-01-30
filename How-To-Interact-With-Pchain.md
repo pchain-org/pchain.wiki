@@ -13,7 +13,7 @@ HTTP based JSON-RPC API options:
   * `--rpc` Enable the HTTP-RPC server
   * `--rpcaddr` HTTP-RPC server listening interface (default: "localhost",Do not set `0.0.0.0`,it is very dangerous.)
   * `--rpcport` HTTP-RPC server listening port (default: 6969)
-  * `--rpcapi` API's offered over the HTTP-RPC interface (default: "eth,net,web3")
+  * `--rpcapi` API's offered over the HTTP-RPC interface (default: "eth,net,web3",other APIs,"admin,chain, debug,del,miner,personal,tdm,txpool")
   * `--rpccorsdomain` Comma separated list of domains from which to accept cross origin requests (browser enforced)
 
 You'll need to use your own programming environments' capabilities (libraries, tools, etc) to connect
