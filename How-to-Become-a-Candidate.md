@@ -93,6 +93,7 @@ IPC Console
 
 You can check transaction status By [getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
 
+If you want to delegate your balance to a candidate ,read [How To Delegate](https://github.com/pchain-org/pchain/wiki/How-To-Delegate)
 
 
 
