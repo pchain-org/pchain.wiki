@@ -20,6 +20,26 @@ Default JSON-RPC URL:
 |  Your chain| yourChainId |  http://localhost:6969/yourChainId | 
  
 
+## How To Open RPC When You Launch Pchain Node
+
+You can start the HTTP JSON-RPC with the `--rpc` flag
+```bash
+$ pchain --rpc
+```
+
+change the default port (6969) and listing address (localhost) with:
+
+```bash
+$ pchain --rpc --rpcaddr <ip> --rpcport <portnumber>
+```
+
+If accessing the RPC from a browser, CORS will need to be enabled with the appropriate domain set. Otherwise, JavaScript calls are limit by the same-origin policy and requests will fail:
+
+```bash
+$ pchain --rpc --rpccorsdomain "http://localhost:3000"
+```
+
+
 ## JSON-RPC methods:
 
 **Pchain Utility RPC**
