@@ -6,7 +6,7 @@ There are two ways to interact with Pchain node.
 
 As a developer, sooner rather than later you'll want to start interacting with pchain 
 network via your own programs and not manually through the console. To aid this, Pchain has built-in
-support for a JSON-RPC based APIs ([standard APIs](https://github.com/pchain-org/pchain/wiki/JSON-RPC)
+support for a JSON-RPC based APIs [standard APIs](https://github.com/pchain-org/pchain/wiki/JSON-RPC)
 
 HTTP based JSON-RPC API options:
 
