@@ -10,12 +10,59 @@ EPOCH Phase| Operation
 85%~95% | Reveal Vote
 95%~100% | Rotation in order and determine the Validators for next Epoch
 
-## Choose A Way to Interact With Pchain(RPC Or IPC)
+| Platform | Default Datadir Directory |
+|:-------|:--------|
+| Linux | ~/.pchain |
+| Mac | ~/Library/Pchain|
+| Windows | %APPDATA%\Pchain|
+
+## Generate A New Account For PDBFT Reward
+
+```shell
+$ pchain account new --keystore <Default_Datadir>/testnet/keystore
+```
+
+
+## Generate PDBFT priv_validator.json(Participation in consensus. If you have one,just skip this)
+```
+$ pchain gen_priv_validator YourRewardAddress --datadir <Default_Datadir>/testnet
+```
+
+After run the command ,you will get a file 'priv_validator.json' in the <Default_Datadir>/testnet directory (the default data directory is ~/.pchain on Linux)
+```json
+{
+  "address": "06CD108AB24D663E465089846CDC9C587960CFB6",  //Your PDBFT Reward Address,you can change it
+  "consensus_priv_key": [
+    4,
+    "4A91B8C5868788FF0F7C2B779C144B2E95CC9AF1B00B49278576AC2F3E19D744"
+  ],
+  "consensus_pub_key": [
+    4,
+    "35F78038D5EBFA286D319EBEA3FD68C5A011696EE43EF5B7153CFDDEB7DE71BA4FC7D881382614D01B8169FB227AF7AB19B01A677A0349AE5B9D03F84CE6D2B06D53C596A7DB73485ACE3780283FE96B2CD90830C1422051B5D889E10FAEBBE96DC5F133A2E7ADD3554C3FA04BB1FE763826AD17CDB7171A3B9D4ABE24139E31"
+  ]
+}
+```
+
+More details about 'priv_validator.json',please read [PDBFT-Consensus-JSON](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-JSON)
+
+## Launch Pchain Testnet With Option '--mine'
+
+Before you run the command below,you must finish the steps above
+ 1. [Generate A New Account For PDBFT Reward](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator#generate-a-new-account-for-pdbft-reward)
+ 2. [Generate PDBFT priv_validator.json](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator#generate-pdbft-priv_validatorjsonparticipation-in-consensus-if-you-have-onejust-skip-this)
+
+```
+$ pchain --testnet --networkid=10000 --port=30201 --mine
+```
+
+You can set your datadir by add options '--datadir', now you need to change Default_Datadir to your datadir
+
+## Choose A Way To Interact With Pchain(RPC Or IPC)
 you can read [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain)
 
 Recommend To Use IPC
 ```
-$pchain attach <datadir>/pchain.ipc
+$pchain attach <datadir>/pchain.ipc // If you run pchain with '--testnet', pchain attach <datadir>/testnet/pchain.ipc
 
 Welcome to the Pchain JavaScript console!
 
@@ -59,32 +106,6 @@ IPC Console
   vote_start_block: 289639
 }
 ```
-
-## Generate PDBFT priv_validator.json(Participation in consensus. If you have one,just skip this)
-```
-pchain gen_priv_validator YourRewardAddress
-```
-You can set your own datadir by '--datadir yourOwnDir'
-
-After run the command ,you will get a file 'priv_validator.json' in the datadir directory (the default data directory is ~/.pchain on Linux)
-```json
-{
-	"address": "06CD108AB24D663E465089846CDC9C587960CFB6",  //Your PDBFT Reward Address,you can change it
-	"consensus_priv_key": [
-		4,
-		"4A91B8C5868788FF0F7C2B779C144B2E95CC9AF1B00B49278576AC2F3E19D744"
-	],
-	"consensus_pub_key": [
-		4,
-		"35F78038D5EBFA286D319EBEA3FD68C5A011696EE43EF5B7153CFDDEB7DE71BA4FC7D881382614D01B8169FB227AF7AB19B01A677A0349AE5B9D03F84CE6D2B06D53C596A7DB73485ACE3780283FE96B2CD90830C1422051B5D889E10FAEBBE96DC5F133A2E7ADD3554C3FA04BB1FE763826AD17CDB7171A3B9D4ABE24139E31"
-	]
-}
-```
-
-More details about 'priv_validator.json',please read [PDBFT-Consensus-JSON](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-JSON)
-
-If you do not have a address for reward, you can run 'pchain account new' to get one.
-
 
 ## Vote For Next Epoch(vote_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_end_block)
 Vote By RPC [tdm_votenextepoch](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_votenextepoch)
@@ -132,14 +153,5 @@ Get By IPC [tdm.getNextEpochValidators](https://github.com/pchain-org/pweb3/wiki
 IPC Console
 >tdm.getNextEpochValidators();
 ```
-
-
-
-
-
-
-
-
-
 
 
