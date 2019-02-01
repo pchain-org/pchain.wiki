@@ -22,8 +22,16 @@ on all transports. You can reuse the same connection for multiple requests!
 
 When you launch pchain network,you need to add the options '--rpc'.
 ```shell
-$ pchain --rpc 
+$ pchain --rpc --rpcapi "db,eth,net,web3,admin,tdm,miner,personal,chain,txpool" 
 ```
+Default JSON-RPC URL:
+
+|  Chain Name |Chain Id | URL |
+|:--------|-------|:------------:|
+|  Main Chain| pchain |  http://localhost:6969/pchain | 
+|  Child Chain 1 | child_0 |  http://localhost:6969/child_0 | 
+|  Your chain| yourChainId |  http://localhost:6969/yourChainId | 
+
 
 ### Interact Pchain Network With IPC
 After you launch pchain network
