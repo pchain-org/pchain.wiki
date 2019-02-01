@@ -19,11 +19,12 @@
        account           Manage accounts
        help, h           Shows a list of commands or help for one command
 
-    ETHEREUM OPTIONS:
+   PCHAIN OPTIONS:
+
       --datadir "/home/ubuntu/.pchain"  Data directory for the databases and keystore
       --keystore                        Directory for the keystore (default = inside the datadir)
       --nousb                           Disables monitoring for and managing USB hardware wallets
-      --networkid value                 Network identifier (integer, 1=Frontier, 2=Morden (disused), 3=Ropsten, 4=Rinkeby, 5=Ottoman) (default: 1)
+      --networkid value                 Network identifier (integer, mainnet=1, testnet=2) (default: 1)
       --syncmode "full"                 Blockchain sync mode ("full")
       --gcmode value                    Blockchain garbage collection mode ("full", "archive") (default: "full")
       --ethstats value                  Reporting URL of a ethstats service (nodename:secret@host:port)
@@ -50,7 +51,7 @@
     API AND CONSOLE OPTIONS:
       --rpc                  Enable the HTTP-RPC server
       --rpcaddr value        HTTP-RPC server listening interface (default: "localhost")
-      --rpcport value        HTTP-RPC server listening port (default: 8545)
+      --rpcport value        HTTP-RPC server listening port (default: 6969)
       --rpcapi value         API's offered over the HTTP-RPC interface
       --ipcdisable           Disable the IPC-RPC server
       --ipcpath              Filename for IPC socket/pipe within the datadir (explicit paths escape it)
@@ -60,7 +61,7 @@
       --bootnodes value     Comma separated enode URLs for P2P discovery bootstrap (set v4+v5 instead for light servers)
       --bootnodesv4 value   Comma separated enode URLs for P2P v4 discovery bootstrap (light server, full nodes)
       --bootnodesv5 value   Comma separated enode URLs for P2P v5 discovery bootstrap (light server, light nodes)
-      --port value          Network listening port (default: 30303)
+      --port value          Network listening port (default: 30308)
       --maxpeers value      Maximum number of network peers (network disabled if set to 0) (default: 25)
       --maxpendpeers value  Maximum number of pending connection attempts (defaults used if set to 0) (default: 0)
       --nat value           NAT port mapping mechanism (any|none|upnp|pmp|extip:<IP>) (default: "any")
