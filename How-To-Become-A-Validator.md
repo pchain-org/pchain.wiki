@@ -81,6 +81,8 @@ After run the command ,you will get a file 'priv_validator.json' in the datadir 
 }
 ```
 
+More details about 'priv_validator.json',please read [PDBFT-Consensus-JSON](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-JSON)
+
 If you do not have a address for reward, you can run 'pchain account new' to get one.
 
 
