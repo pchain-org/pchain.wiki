@@ -112,6 +112,8 @@ Vote By RPC [tdm_votenextepoch](https://github.com/pchain-org/pchain/wiki/JSON-R
 
 Vote By IPC [tdm.voteNextepoch](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmvotenextepoch)
 
+Tips:If your accounts are locked,you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
+
 ```javascript
 IPC Console
 >var from = "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109";
@@ -127,6 +129,8 @@ You can check transaction status By [getTransactionReceipt](https://github.com/p
 Reveal Vote By RPC [tdm_revealvote](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_revealvote)
 
 Reveal Vote By IPC [tdm.revealVote](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmrevealvote)
+
+Tips:If your accounts are locked,you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
 ```javascript
 IPC Console
