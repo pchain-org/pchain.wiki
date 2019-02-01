@@ -65,6 +65,8 @@ delegate By RPC [del_delegate](https://github.com/pchain-org/pchain/wiki/JSON-RP
 
 delegate By IPC [del.delegate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3deldelegate)
 
+Tips:If your accounts are locked,you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
+
 ```javascript
 IPC Console
 >var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
@@ -83,6 +85,8 @@ You can check transaction status By [getTransactionReceipt](https://github.com/p
 cancelDelegate By RPC [del_canceldelegate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_canceldelegate)
 
 cancelDelegate By IPC [del.canceldelegate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delcanceldelegate)
+
+Tips:If your accounts are locked,you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
 ```javascript
 IPC Console
