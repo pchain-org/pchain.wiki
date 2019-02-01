@@ -65,6 +65,8 @@ applyCandidate By RPC [del_applyCandidate](https://github.com/pchain-org/pchain/
 
 applyCandidate By IPC [del.applyCandidate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delapplycandidate)
 
+Tips:If your accounts are locked,you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
+
 ```javascript
 IPC Console
 >var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
@@ -82,6 +84,8 @@ You can check transaction status By [getTransactionReceipt](https://github.com/p
 cancelCandidate By RPC [del_cancelCandidate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_cancelcandidate)
 
 cancelCandidate By IPC [del.cancelCandidate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delcancelcandidate)
+
+Tips:If your accounts are locked,you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
 ```javascript
 IPC Console
