@@ -29,7 +29,8 @@ $ pchain --rpc
 After you launch pchain network
 
 ```shell
-$ pchain attach <datadir>/pchain.ipc
+$ pchain attach <datadir>/pchain.ipc   // If you run pchain with '--testnet', pchain attach <datadir>/testnet/pchain.ipc 
+
 Welcome to the Pchain JavaScript console!
 
 instance: pchain/darwin-amd64/go1.11.4
@@ -40,9 +41,15 @@ modules: admin:1.0 chain:1.0 debug:1.0 del:1.0 eth:1.0 miner:1.0 personal:1.0 rp
 >   //use pweb3 Javascript API
 ```
 
-[pweb3 Javascript API](https://github.com/pchain-org/pweb3/wiki/JavaScript-API)
+More APIs,please read [pweb3 Javascript API](https://github.com/pchain-org/pweb3/wiki/JavaScript-API)
 
-the default data directory (~/.pchain on Linux)
+| Platform | Default Datadir Directory |
+|:-------|:--------|
+| Linux | ~/.pchain |
+| Mac | ~/Library/Pchain|
+| Windows | %APPDATA%\Pchain|
 
-For '--testnet' the data directory (~/.pchain/testnet on Linux)
+### If you are running Pchain testnet with the command option '--testnet'
+ **The datadir is <Default_Datadir>/testnet**
+
 
