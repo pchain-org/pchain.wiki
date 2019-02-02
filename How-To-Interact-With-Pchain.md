@@ -24,6 +24,8 @@ When you launch pchain network,you need to add the options '--rpc'.
 ```shell
 $ pchain --rpc --rpcapi "db,eth,net,web3,admin,tdm,miner,personal,chain,txpool" 
 ```
+If you are running Pchain testnet ,please add options '--testnet'
+
 Default JSON-RPC URL:
 
 |  Chain Name |Chain Id | URL |
