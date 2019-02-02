@@ -3142,7 +3142,7 @@ Returns the overall balance of the account of given address.
 
 1. `from`: address, 20 Bytes - address to check for balance.
 2. `blockNumber`: QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending"
-3. `fullProxied`: Boolean - If true it returns the full detail proxied object under this address
+3. `fullDetail`: Boolean - If true it returns the full detail of proxied/reward object under this address
 
 ```js
 params: [
@@ -3155,12 +3155,14 @@ params: [
 ##### Returns
 
 1. `balance`: QUANTITY - integer of the current balance in p-wei.
-2. `delegateBalance`: QUANTITY - total delegate balance in p-wei to other address
-3. `depositBalance`: QUANTITY - deposit balance in p-wei for Validator Stake
-4. `depositProxiedBalance`: QUANTITY - total deposit proxied balance in p-wei for Validator Stake
-5. `pendingRefundBalance`: QUANTITY - total pending refund balance in p-wei which will be return to delegate at the end of Current Epoch
-6. `proxiedBalance`: QUANTITY - total proxied balance in p-wei delegate from other address
-7. `proxied_detail`: Object - detail record of each address's proxied data, including proxied balance, deposit proxied balance and pending refund balance 
+2. `total_delegateBalance`: QUANTITY - total delegate balance in p-wei to other address
+3. `total_depositBalance`: QUANTITY - deposit balance in p-wei for Validator Stake
+4. `total_depositProxiedBalance`: QUANTITY - total deposit proxied balance in p-wei for Validator Stake
+5. `total_pendingRefundBalance`: QUANTITY - total pending refund balance in p-wei which will be return to delegate at the end of Current Epoch
+6. `total_proxiedBalance`: QUANTITY - total proxied balance in p-wei delegate from other address
+7. `total_rewardBalance`: QUANTITY - total pending reward balance in p-wei of this address
+8. `proxied_detail`: Object - detail record of each address's proxied data, including proxied balance, deposit proxied balance and pending refund balance 
+9. `reward_detail`: Object - detail record of this address's reward data, including how much balance in p-wei will be given at the end of each epoch 
 
 ##### Example
 ```js
@@ -3173,11 +3175,6 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
     "id": 1,
     "result": {
         "balance": "0x1000eadf9",
-        "delegateBalance": "0x152d02c7e14af6800000",
-        "depositBalance": "0x0",
-        "depositProxiedBalance": "0x0",
-        "pendingRefundBalance": "0x0",
-        "proxiedBalance": "0x152d02c7e14af680b000",
         "proxied_detail": {
             "0x1529fa43d9f7fe958662f7200739cdc3ec2666c7": {
                 "ProxiedBalance": "0xb000",
@@ -3189,7 +3186,27 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
                 "DepositProxiedBalance": "0x0",
                 "PendingRefundBalance": "0x0"
             }
-        }
+        },
+        "reward_detail": {
+            "epoch_0": "0x4c65c629400",
+            "epoch_1": "0x4c65c629400",
+            "epoch_10": "0x4c65c629400",
+            "epoch_11": "0x4c65c629437",
+            "epoch_2": "0x4c65c629400",
+            "epoch_3": "0x4c65c629400",
+            "epoch_4": "0x4c65c629400",
+            "epoch_5": "0x4c65c629400",
+            "epoch_6": "0x4c65c629400",
+            "epoch_7": "0x4c65c629400",
+            "epoch_8": "0x4c65c629400",
+            "epoch_9": "0x4c65c629400"
+        },
+        "total_delegateBalance": "0x152d02c7e14af6800000",
+        "total_depositBalance": "0x0",
+        "total_depositProxiedBalance": "0x0",
+        "total_pendingRefundBalance": "0x0",
+        "total_proxiedBalance": "0x152d02c7e14af680b000",
+        "total_rewardBalance": "0x394c549ef037"
     }
 }
 ```
