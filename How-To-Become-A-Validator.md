@@ -52,7 +52,7 @@ Before you run the command below,you must finish the steps above
  2. [Generate PDBFT priv_validator.json](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator#generate-pdbft-priv_validatorjsonparticipation-in-consensus-if-you-have-onejust-skip-this)
 
 ```
-$ pchain --testnet --networkid=10000 --port=30201 --mine
+$ pchain --testnet --mine
 ```
 
 You can set your datadir by add options '--datadir', now you need to change Default_Datadir to your datadir
