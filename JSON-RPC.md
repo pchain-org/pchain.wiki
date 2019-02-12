@@ -118,6 +118,9 @@ $ pchain --rpc --rpccorsdomain "http://localhost:3000"
 * [chain_withdrawFromChildChain](#chain_withdrawfromchildchain)
 * [chain_withdrawFromMainChain](#chain_withdrawfrommainchain)
 * [chain_signAddress](#chain_signAddress)
+* [chain_setBlockReward](#chain_setBlockReward)
+* [chain_getBlockReward](#chain_getBlockReward)
+* [chain_getAllChains](#chain_getAllChains)
 
 **Epoch RPC**
 * [tdm_voteNextEpoch](#tdm_votenextepoch)
@@ -2733,6 +2736,41 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
   "id":1,
   "jsonrpc": "2.0",
   "result": "0x64ad80a3741c7d0f2a9e879906b61464d98797c13c7d1e316928f67b44fbde3a69ededf8424eb178fe16222a1cb18c3ca5bebd8cad75dff8f88e31e282e3df6c"
+}
+```
+
+***
+
+#### chain_setBlockReward
+
+Set the Reward of each block for the CHILD CHAIN, only Child Chain Owner is able to send this tx. The Block Reward change will effect on the next block after this tx be mined
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - Owner Address of child chain
+2. `reward`: hex string - The reward of each block
+
+```js
+params: [
+   "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109",
+   "0x10"
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"chain_setBlockReward","params":["0xFD6AA07FF92907886B10B8E8863DDF8BA1902109", "0x10"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xa4r5b7..."
 }
 ```
 
