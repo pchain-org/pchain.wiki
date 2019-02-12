@@ -2776,6 +2776,94 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 
 ***
 
+#### chain_getBlockReward
+
+Get the Reward of each block for the CHILD CHAIN
+
+##### Parameters
+
+1. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+```js
+params: [
+   "0x670"
+]
+```
+
+##### Returns
+
+`QUANTITY` - integer of the block reward in wei
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"chain_getBlockReward","params":["0x670"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x64" // 100
+}
+```
+
+***
+
+#### chain_getAllChains
+
+Get all the Chain Info from the node (A synced Full node should have all the chains' info)
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object` - The chain info object
+  - `chain_id`: `String` - The chain id of the chain.
+  - `owner`: `Address`, 20 Bytes - The owner address of the chain.
+  - `current_epoch`: `Number` - The current epoch number of the chain.
+  - `epoch_start_time`: `Time` - The start time of the current epoch
+  - `validators`: `Array` - Array of validator object
+    - `address`: `Address` - Address of the Validator
+	- `voting_power`: `QUANTITY` - Voting Power (Stack) of the Validator
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"chain_getAllChains","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        {
+            "chain_id": "pchain",
+            "owner": "0x0000000000000000000000000000000000000000",
+            "current_epoch": 103,
+            "epoch_start_time": "2019-02-12T03:25:20.988Z",
+            "validators": [
+                {
+                    "address": "0x4cacbcbf218679dcc9574a90a2061bca4a8d8b6c",
+                    "voting_power": 1.99999999999999983222784e+23
+                },
+                {
+                    "address": "0x79cd31b59e3faab6deea68fbbaafa4da748bbdf6",
+                    "voting_power": 1.99999999999999983222784e+23
+                },
+                {
+                    "address": "0xc6179a651918888251380a4e3fee6af81cf091d1",
+                    "voting_power": 1.99999999999999983222784e+23
+                }
+            ]
+        }
+    ]
+}
+```
+
+***
+
 #### tdm_voteNextEpoch
 
 Send hash of Vote for the next epoch (The valid window for this vote is between 75% - 85% of current epoch time, to know the detail block height, use tdm_getEpoch)
