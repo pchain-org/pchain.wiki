@@ -129,6 +129,7 @@ $ pchain --rpc --rpccorsdomain "http://localhost:3000"
 * [tdm_getEpoch](#tdm_getepoch)
 * [tdm_getNextEpochVote](#tdm_getnextepochvote)
 * [tdm_getNextEpochValidators](#tdm_getnextepochvalidators)
+* [tdm_generatePrivateValidator](#tdm_generatePrivateValidator)
 
 **Delegation RPC**
 * [del_delegate](#del_delegate)
@@ -3067,6 +3068,39 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
             "voting_power": 200
         }
     ]
+}
+```
+
+***
+
+#### tdm_generatePrivateValidator
+
+Returns the generated BLS Public/Private Key associate with provided address
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - the address
+
+##### Returns
+
+1. `address`: address, 20 Bytes - address from the request
+2. `consensus_pub_key`: hex string, 128 Bytes - the generated BLS Public Key
+3. `consensus_priv_key`: hex string, 32 Bytes - the generated BLS Private Key
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"tdm_generatePrivateValidator","params":["0x1234567890123456789012345678901234567890"],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "address": "0x1234567890123456789012345678901234567890",
+        "consensus_pub_key": "6FDF14270D8346A5D60F2A8503D39529851909F18A35AAB0201E30A31B47A64A6D72F9D3E7D6E880408643EACBEBD16D77AB062EF6BCFBC6F2294A365AE119DD6942111D63D8FD5870D69DC651B8B6C8D7C11FDE51AE5F77846A102C25568619838548F301087A12EA0A0E4FEB6074695B0CA815777FF897F522E5307036A3DE",
+        "consensus_priv_key": "B56578D7960C8AB00C1BE6D8D95D9A2424F604549F2F1D965EFACEBAE527A7A1"
+    }
 }
 ```
 
