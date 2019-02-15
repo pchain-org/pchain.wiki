@@ -1,0 +1,140 @@
+## Pchain
+
+Pchain 官方Golang版本协议.
+
+您可以通过阅读 [概览](https://github.com/pchain-org/pchain/wiki/Welcome-to-pchain),以了解Pchain.
+
+## Ubuntu安装操作说明 (官方推荐版本16.04)
+
+通过PPA安装
+```
+sudo apt update
+sudo apt upgrade
+sudo apt install software-properties-common
+sudo add-apt-repository -y ppa:pchainorg/pchain
+sudo apt update
+sudo apt install pchain
+```
+您可以通过执行命令'pchain --help',查看不同的命令行选项.
+
+更新到最新的版本
+
+```
+sudo apt update
+sudo apt dist-upgrade
+```
+
+## Mac OS X 安装操作说明
+
+您可以通过我们的Homebrew tap来安装，如果您没有Homebrew,[请先安装](https://brew.sh/)
+
+然后执行如下命令来添加tap以及安装‘pchain’
+
+```shell
+brew tap pchain-org/pchain
+brew install pchain
+```
+
+更新到最新的版本
+
+```shell
+brew upgrade pchain
+```
+您可以通过执行命令'pchain --help',查看不同的命令行选项.
+
+安装完成后, 执行 `pchain account new`,在您的节点创建账户.
+
+## 编译源码
+
+为开发者提供,如果您已经安装过Pchain客户端,请忽略.
+
+编译pchain,需要安装 Go (版本号大于或者等于 1.10 )和一个 C 编译器.
+您可以通过您最喜欢的方式安装.
+一旦依赖安装成功后，请执行
+```shell
+git clone https://github.com/pchain-org/pchain.git
+cd pchain
+make pchain
+```
+执行完以上命令后,您会在目录‘./bin’,找到pchain客户端.
+
+```shell
+./bin/pchain --help
+
+```
+想了解更多Pchain命令行选项,请参照[CLI Wiki page](https://github.com/pchain-org/pchain/wiki/Command-Line-Options)
+
+### 请检查您的pchain客户端版本号(最新版本号:0.8.0-test2.3)
+
+```
+$ pchain version
+//0.8.0-test2.3
+```
+
+### Pchain主网全节点
+
+Pchain主网即将发布,敬请期待.
+
+
+### Pchain测试网全节点
+
+```
+$ pchain --testnet
+```
+
+您可以设置自定义的数据目录，通过命令行选项 '--datadir yourOwnDirectory'
+
+如果您想打开RPC,只需要添加启动参数'--rpc' and '--rpcapi "db,eth,net,web3,admin,tdm,miner,personal,chain,txpool" '.更多细节请阅读 [如何跟Pchain进行交互](https://github.com/pchain-org/pchain#how-to-interact-with-pchainrpc-or-ipc-console)
+
+通过在命令行最后添加 '&',Pchain客户端将会在后台运行
+
+```
+$ pchain --testnet  &
+```
+
+| 平台 | 默认数据目录|
+|:-------|:--------|
+| Linux | ~/.pchain |
+| Mac | ~/Library/Pchain|
+| Windows | %APPDATA%\Pchain|
+
+指定`--testnet` 选项，系统会略微改变您的pchain默认配置:
+
+ * 取代默认的数据目录,pchain将新建一个`testnet`子目录 (`<Default_Datadir>/testnet`). 
+
+ * 不再连接pchain的主网，客户端会连接到测试网,测试网使用不同的 ‘P2P bootnodes’, 不同的 ‘network IDs’ 和 ‘genesis states’.
+
+### 如何与Pchain进行交互(RPC 或者 IPC控制台)
+
+请阅读Wiki [如何与Pchain进行交互](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain)
+
+### 
+如何获得免费的Pchain测试网代币PI (Pchain Token)
+
+[获得免费的Pchain测试网代币PI](https://testnet.pchain.org/vfaucet.html)
+
+### 如何变成一个Validator
+
+当一个节点参与区块的生成,并在这个过程中验证区块以及对区块信息进行共识，这个节点就是一个Validator. 
+
+请阅读Wiki [如何变成一个Validator](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator)
+
+### 如何变成一个Candidate
+
+Candidate is a node competing Validator with the support of delegators and the PCHAIN delegation mechanism.
+Candidate可以接收其他delegators委托的PI,以此来增加自己的States的权重,提高自己成为Validator的概率.
+
+请阅读Wiki [如何变成一个Candidate](https://github.com/pchain-org/pchain/wiki/How-to-Become-a-Candidate)
+
+### 如何委托
+
+普通用户可以把自己的PI委托给其他的Validators,以此来获得挖矿奖励.
+
+请阅读Wiki [如何委托](https://github.com/pchain-org/pchain/wiki/How-To-Delegate)
+
+
+
+### 创建只有一个validator的私网
+
+请阅读Wiki [创建只有一个validator的私网](https://github.com/pchain-org/pchain/wiki/Operating-A-Private-Network-With-A-Single-Validator)
+
