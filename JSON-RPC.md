@@ -118,6 +118,9 @@ $ pchain --rpc --rpccorsdomain "http://localhost:3000"
 * [chain_withdrawFromChildChain](#chain_withdrawfromchildchain)
 * [chain_withdrawFromMainChain](#chain_withdrawfrommainchain)
 * [chain_signAddress](#chain_signAddress)
+* [chain_setBlockReward](#chain_setBlockReward)
+* [chain_getBlockReward](#chain_getBlockReward)
+* [chain_getAllChains](#chain_getAllChains)
 
 **Epoch RPC**
 * [tdm_voteNextEpoch](#tdm_votenextepoch)
@@ -126,6 +129,7 @@ $ pchain --rpc --rpccorsdomain "http://localhost:3000"
 * [tdm_getEpoch](#tdm_getepoch)
 * [tdm_getNextEpochVote](#tdm_getnextepochvote)
 * [tdm_getNextEpochValidators](#tdm_getnextepochvalidators)
+* [tdm_generatePrivateValidator](#tdm_generatePrivateValidator)
 
 **Delegation RPC**
 * [del_delegate](#del_delegate)
@@ -2738,6 +2742,129 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 
 ***
 
+#### chain_setBlockReward
+
+Set the Reward of each block for the CHILD CHAIN, only Child Chain Owner is able to send this tx. The Block Reward change will effect on the next block after this tx be mined
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - Owner Address of child chain
+2. `reward`: hex string - The reward of each block
+
+```js
+params: [
+   "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109",
+   "0x10"
+]
+```
+
+##### Returns
+
+`hash`, string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"chain_setBlockReward","params":["0xFD6AA07FF92907886B10B8E8863DDF8BA1902109", "0x10"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0xa4r5b7..."
+}
+```
+
+***
+
+#### chain_getBlockReward
+
+Get the Reward of each block for the CHILD CHAIN
+
+##### Parameters
+
+1. `QUANTITY|TAG` - integer block number, or the string `"latest"`, `"earliest"` or `"pending"`, see the [default block parameter](#the-default-block-parameter)
+
+```js
+params: [
+   "0x670"
+]
+```
+
+##### Returns
+
+`QUANTITY` - integer of the block reward in wei
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"chain_getBlockReward","params":["0x670"],"id":1}'
+
+// Result
+{
+  "id":1,
+  "jsonrpc": "2.0",
+  "result": "0x64" // 100
+}
+```
+
+***
+
+#### chain_getAllChains
+
+Get all the Chain Info from the node (A synced Full node should have all the chains' info)
+
+##### Parameters
+
+none
+
+##### Returns
+
+`Object` - The chain info object
+  - `chain_id`: `String` - The chain id of the chain.
+  - `owner`: `Address`, 20 Bytes - The owner address of the chain.
+  - `current_epoch`: `Number` - The current epoch number of the chain.
+  - `epoch_start_time`: `Time` - The start time of the current epoch
+  - `validators`: `Array` - Array of validator object
+    - `address`: `Address` - Address of the Validator
+	- `voting_power`: `QUANTITY` - Voting Power (Stack) of the Validator
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"chain_getAllChains","params":[],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": [
+        {
+            "chain_id": "pchain",
+            "owner": "0x0000000000000000000000000000000000000000",
+            "current_epoch": 103,
+            "epoch_start_time": "2019-02-12T03:25:20.988Z",
+            "validators": [
+                {
+                    "address": "0x4cacbcbf218679dcc9574a90a2061bca4a8d8b6c",
+                    "voting_power": 1.99999999999999983222784e+23
+                },
+                {
+                    "address": "0x79cd31b59e3faab6deea68fbbaafa4da748bbdf6",
+                    "voting_power": 1.99999999999999983222784e+23
+                },
+                {
+                    "address": "0xc6179a651918888251380a4e3fee6af81cf091d1",
+                    "voting_power": 1.99999999999999983222784e+23
+                }
+            ]
+        }
+    ]
+}
+```
+
+***
+
 #### tdm_voteNextEpoch
 
 Send hash of Vote for the next epoch (The valid window for this vote is between 75% - 85% of current epoch time, to know the detail block height, use tdm_getEpoch)
@@ -2946,6 +3073,39 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 
 ***
 
+#### tdm_generatePrivateValidator
+
+Returns the generated BLS Public/Private Key associate with provided address
+
+##### Parameters
+
+1. `from`: address, 20 Bytes - the address
+
+##### Returns
+
+1. `address`: address, 20 Bytes - address from the request
+2. `consensus_pub_key`: hex string, 128 Bytes - the generated BLS Public Key
+3. `consensus_priv_key`: hex string, 32 Bytes - the generated BLS Private Key
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"tdm_generatePrivateValidator","params":["0x1234567890123456789012345678901234567890"],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": {
+        "address": "0x1234567890123456789012345678901234567890",
+        "consensus_pub_key": "6FDF14270D8346A5D60F2A8503D39529851909F18A35AAB0201E30A31B47A64A6D72F9D3E7D6E880408643EACBEBD16D77AB062EF6BCFBC6F2294A365AE119DD6942111D63D8FD5870D69DC651B8B6C8D7C11FDE51AE5F77846A102C25568619838548F301087A12EA0A0E4FEB6074695B0CA815777FF897F522E5307036A3DE",
+        "consensus_priv_key": "B56578D7960C8AB00C1BE6D8D95D9A2424F604549F2F1D965EFACEBAE527A7A1"
+    }
+}
+```
+
+***
+
 #### del_delegate
 
 Create a new transaction to Delegate your balance to Candidate
@@ -3142,7 +3302,7 @@ Returns the overall balance of the account of given address.
 
 1. `from`: address, 20 Bytes - address to check for balance.
 2. `blockNumber`: QUANTITY|TAG - integer block number, or the string "latest", "earliest" or "pending"
-3. `fullProxied`: Boolean - If true it returns the full detail proxied object under this address
+3. `fullDetail`: Boolean - If true it returns the full detail of proxied/reward object under this address
 
 ```js
 params: [
@@ -3155,12 +3315,14 @@ params: [
 ##### Returns
 
 1. `balance`: QUANTITY - integer of the current balance in p-wei.
-2. `delegateBalance`: QUANTITY - total delegate balance in p-wei to other address
-3. `depositBalance`: QUANTITY - deposit balance in p-wei for Validator Stake
-4. `depositProxiedBalance`: QUANTITY - total deposit proxied balance in p-wei for Validator Stake
-5. `pendingRefundBalance`: QUANTITY - total pending refund balance in p-wei which will be return to delegate at the end of Current Epoch
-6. `proxiedBalance`: QUANTITY - total proxied balance in p-wei delegate from other address
-7. `proxied_detail`: Object - detail record of each address's proxied data, including proxied balance, deposit proxied balance and pending refund balance 
+2. `total_delegateBalance`: QUANTITY - total delegate balance in p-wei to other address
+3. `total_depositBalance`: QUANTITY - deposit balance in p-wei for Validator Stake
+4. `total_depositProxiedBalance`: QUANTITY - total deposit proxied balance in p-wei for Validator Stake
+5. `total_pendingRefundBalance`: QUANTITY - total pending refund balance in p-wei which will be return to delegate at the end of Current Epoch
+6. `total_proxiedBalance`: QUANTITY - total proxied balance in p-wei delegate from other address
+7. `total_rewardBalance`: QUANTITY - total pending reward balance in p-wei of this address
+8. `proxied_detail`: Object - detail record of each address's proxied data, including proxied balance, deposit proxied balance and pending refund balance 
+9. `reward_detail`: Object - detail record of this address's reward data, including how much balance in p-wei will be given at the end of each epoch 
 
 ##### Example
 ```js
@@ -3173,11 +3335,6 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
     "id": 1,
     "result": {
         "balance": "0x1000eadf9",
-        "delegateBalance": "0x152d02c7e14af6800000",
-        "depositBalance": "0x0",
-        "depositProxiedBalance": "0x0",
-        "pendingRefundBalance": "0x0",
-        "proxiedBalance": "0x152d02c7e14af680b000",
         "proxied_detail": {
             "0x1529fa43d9f7fe958662f7200739cdc3ec2666c7": {
                 "ProxiedBalance": "0xb000",
@@ -3189,7 +3346,27 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
                 "DepositProxiedBalance": "0x0",
                 "PendingRefundBalance": "0x0"
             }
-        }
+        },
+        "reward_detail": {
+            "epoch_0": "0x4c65c629400",
+            "epoch_1": "0x4c65c629400",
+            "epoch_10": "0x4c65c629400",
+            "epoch_11": "0x4c65c629437",
+            "epoch_2": "0x4c65c629400",
+            "epoch_3": "0x4c65c629400",
+            "epoch_4": "0x4c65c629400",
+            "epoch_5": "0x4c65c629400",
+            "epoch_6": "0x4c65c629400",
+            "epoch_7": "0x4c65c629400",
+            "epoch_8": "0x4c65c629400",
+            "epoch_9": "0x4c65c629400"
+        },
+        "total_delegateBalance": "0x152d02c7e14af6800000",
+        "total_depositBalance": "0x0",
+        "total_depositProxiedBalance": "0x0",
+        "total_pendingRefundBalance": "0x0",
+        "total_proxiedBalance": "0x152d02c7e14af680b000",
+        "total_rewardBalance": "0x394c549ef037"
     }
 }
 ```
