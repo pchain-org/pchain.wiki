@@ -1,5 +1,7 @@
 ## Pchain
 
+[English README](https://github.com/pchain-org/pchain/edit/master/README.md)
+
 Pchain 官方Golang版本协议.
 
 您可以通过阅读 [概览](https://github.com/pchain-org/pchain/wiki/Welcome-to-pchain),以了解Pchain.
