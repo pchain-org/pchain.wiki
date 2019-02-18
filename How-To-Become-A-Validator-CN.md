@@ -57,7 +57,7 @@ $ pchain --testnet --mine
 您可以通过添加选项'--datadir',来设置您的自定义数据文件夹. 此时您需要改变本页命令中的Default_Datadir为您的自定义文件夹.
 
 ## 选择一种方式与Pchain进行交互(RPC Or IPC)
-请您阅读 [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain_CN)
+请您阅读 [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain-CN)
 
 推荐使用IPC
 ```
