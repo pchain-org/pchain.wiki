@@ -48,8 +48,8 @@ $ pchain gen_priv_validator YourRewardAddress --datadir <Default_Datadir>/testne
 ## 启动Pchain测试网时,添加选项'--mine'
 
 在您执行如下命令之前,您必须完成以上两步:
- 1. [生成一个新的账户来接收PDBFT奖励](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator#generate-a-new-account-for-pdbft-reward)
- 2. [生成 PDBFT priv_validator.json](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator#generate-pdbft-priv_validatorjsonparticipation-in-consensus-if-you-have-onejust-skip-this)
+ 1. [生成一个新的账户来接收PDBFT奖励](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator-CN#%E7%94%9F%E6%88%90%E4%B8%80%E4%B8%AA%E6%96%B0%E7%9A%84%E8%B4%A6%E6%88%B7%E6%9D%A5%E6%8E%A5%E6%94%B6pdbft%E5%A5%96%E5%8A%B1)
+ 2. [生成 PDBFT priv_validator.json](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator-CN/_edit#%E7%94%9F%E6%88%90-pdbft-priv_validatorjson%E7%94%A8%E4%BA%8E%E5%8F%82%E4%B8%8E%E5%85%B1%E8%AF%86-%E5%A6%82%E6%9E%9C%E6%82%A8%E5%B7%B2%E7%BB%8F%E6%9C%89%E6%AD%A4%E6%96%87%E4%BB%B6%E8%AF%B7%E8%B7%B3%E8%BF%87)
 
 ```
 $ pchain --testnet --mine
