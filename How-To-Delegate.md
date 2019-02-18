@@ -9,7 +9,7 @@ EPOCH Phase| Operation
 0%~75% | delegate, cancelDelegate
 75%~100% | Prohibit Operation
 
-## Choose A Way to Interact With Pchain(RPC Or IPC)
+## Choose A Way To Interact With Pchain(RPC Or IPC)
 you can read [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain)
 
 Recommend To Use IPC
