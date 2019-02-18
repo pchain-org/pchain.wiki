@@ -86,7 +86,8 @@ $ pchain --testnet
 
 您可以设置自定义的数据目录，通过命令行选项 '--datadir yourOwnDirectory'
 
-如果您想打开RPC,只需要添加启动参数'--rpc' and '--rpcapi "db,eth,net,web3,admin,tdm,miner,personal,chain,txpool" '.更多细节请阅读 [如何跟Pchain进行交互](https://github.com/pchain-org/pchain#how-to-interact-with-pchainrpc-or-ipc-console)
+如果您想打开RPC,只需要添加启动参数'--rpc' and '--rpcapi "db,eth,net,web3,admin,tdm,miner,personal,chain,txpool" '.
+更多细节请阅读 [如何跟Pchain进行交互](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain-CN)
 
 通过在命令行最后添加 '&',Pchain客户端将会在后台运行
 
