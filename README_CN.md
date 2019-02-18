@@ -123,7 +123,6 @@ $ pchain --testnet  &
 
 ### 如何变成一个Candidate
 
-Candidate is a node competing Validator with the support of delegators and the PCHAIN delegation mechanism.
 Candidate可以接收其他delegators委托的PI,以此来增加自己的States的权重,提高自己成为Validator的概率.
 
 请阅读Wiki [如何变成一个Candidate](https://github.com/pchain-org/pchain/wiki/How-to-Become-a-Candidate-CN)
