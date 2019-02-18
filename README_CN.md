@@ -108,7 +108,7 @@ $ pchain --testnet  &
 
 ### 如何与Pchain进行交互(RPC 或者 IPC控制台)
 
-请阅读Wiki [如何与Pchain进行交互](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain)
+请阅读Wiki [如何与Pchain进行交互](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain-CN)
 
 ### 
 如何获得免费的Pchain测试网代币PI (Pchain Token)
