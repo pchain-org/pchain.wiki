@@ -97,7 +97,7 @@ IPC Console
 
 您可以查看您的交易状态通过[getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
 
-如果您想委托您的余额给某个candidate,请阅读[如何委托](https://github.com/pchain-org/pchain/wiki/How-To-Delegate)
+如果您想委托您的余额给某个candidate,请阅读[如何委托](https://github.com/pchain-org/pchain/wiki/How-To-Delegate-CN)
 
 
 
