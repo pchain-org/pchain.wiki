@@ -10,7 +10,7 @@ EPOCH 阶段| 操作
 75%~100% | 进制操作
 
 ## 选择一种方式与Pchain进行交互(RPC Or IPC)
-请您阅读 [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain_CN)
+请您阅读 [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain-CN)
 
 推荐使用IPC
 ```
