@@ -19,7 +19,7 @@ sudo apt install pchain
 ```
 您可以通过执行命令'pchain --help',查看不同的命令行选项.
 
-更新到最新的版本
+更新pchain到最新的版本
 
 ```
 sudo apt update
@@ -37,7 +37,7 @@ brew tap pchain-org/pchain
 brew install pchain
 ```
 
-更新到最新的版本
+更新pchain到最新的版本
 
 ```shell
 brew upgrade pchain
@@ -66,11 +66,11 @@ make pchain
 ```
 想了解更多Pchain命令行选项,请参照[CLI Wiki page](https://github.com/pchain-org/pchain/wiki/Command-Line-Options)
 
-### 请检查您的pchain客户端版本号(最新版本号:0.8.0-test2.3)
+### 请检查您的pchain客户端版本号(最新版本号:0.9.0-test2.4)
 
 ```
 $ pchain version
-//0.8.0-test2.3
+//0.9.0-test2.4
 ```
 
 ### Pchain主网全节点
