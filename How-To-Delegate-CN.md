@@ -2,12 +2,12 @@ Pchain是一个基于PDBFT共识协议的区块链系统,为了系统的安全�
 
 EPOCH是Validator的更新周期,主网大约30天，测试网48小时.
 
-您可以委托您的余额给某个Candidate.
+您可以委托您的余额给某个或多个Candidate.
 
 EPOCH 阶段| 操作
 ----------|-----
-0%~75% | delegate, cancelDelegate
-75%~100% | 进制操作
+0%~75% | 委托, 取消委托
+75%~100% | 禁止操作
 
 ## 选择一种方式与Pchain进行交互(RPC Or IPC)
 请您阅读 [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain-CN)
@@ -59,11 +59,11 @@ IPC Console
 }
 ```
 
-## 委托您的余额给下一个EPOCH的Candidate(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
+## 委托您的余额给Candidate(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
 
-通过RPC委托您的余额给下一个EPOCH的Candidate [del_delegate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_delegate)
+通过RPC委托您的余额给Candidate [del_delegate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_delegate)
 
-通过IPC委托您的余额给下一个EPOCH的Candidate [del.delegate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3deldelegate)
+通过IPC委托您的余额给Candidate [del.delegate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3deldelegate)
 
 提示:如果您的账户是锁定的,您需要[解锁您的账户](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
@@ -100,8 +100,7 @@ IPC Console
 
 您可以查看您的交易状态通过 [getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
 
-如果您想成为一个candidate委托您的余额给某个candidate,请阅读[如何委托]
-If you want to be a candidate,read [How To Become A Candidate](https://github.com/pchain-org/pchain/wiki/How-to-Become-a-Candidate)
+如果您想成为一个Candidate,请阅读[如何成为Candidate](https://github.com/pchain-org/pchain/wiki/How-to-Become-a-Candidate)
 
 
 
