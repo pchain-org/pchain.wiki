@@ -15,9 +15,7 @@
   * `--rpcapi`  HTTP-RPC 对外提供的API (默认: "eth,net,web3",其他的 APIs,"admin,chain, debug,del,miner,personal,tdm,txpool")
   * `--rpccorsdomain` 通过‘,’分开的域名列表，此时这些域名可以跨域访问(浏览器强制执行)
 
-You'll need to use your own programming environments' capabilities (libraries, tools, etc) to connect
-via HTTP to a Pchain node configured with the above flags and you'll need to speak [JSON-RPC](https://www.jsonrpc.org/specification)
-on all transports. You can reuse the same connection for multiple requests!
+提示：您需使用自己的程序(如库、工具等)通过HTTP连接到Pchain，你也可能需要访问所有的[JSON-RPC]。你可以为多个请求重复使用相同的连接。
 
 当你启动Pchain时，需要添加选项'--rpc'.
 ```shell
