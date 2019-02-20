@@ -120,13 +120,13 @@ $ pchain --testnet  &
 
 当一个节点参与区块的生成,并在这个过程中验证区块以及对区块信息进行共识，这个节点就是一个Validator. 
 
-请阅读Wiki [如何变成一个Validator](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator-CN)
+请阅读Wiki [如何成为一个Validator](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator-CN)
 
-### 如何变成一个Candidate
+### 如何成为一个Candidate
 
 Candidate可以接收其他delegators委托的PI,以此来增加自己的States的权重,提高自己成为Validator的概率.
 
-请阅读Wiki [如何变成一个Candidate](https://github.com/pchain-org/pchain/wiki/How-to-Become-a-Candidate-CN)
+请阅读Wiki [如何成为一个Candidate](https://github.com/pchain-org/pchain/wiki/How-to-Become-a-Candidate-CN)
 
 ### 如何委托
 
