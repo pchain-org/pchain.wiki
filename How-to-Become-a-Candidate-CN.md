@@ -59,11 +59,11 @@ IPC Console
 }
 ```
 
-##  申请成为下一个Epoch的Candidate(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
+##  申请成为Candidate(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
 
-通过RPC申请成为下一个Epoch的Candidate [del_applyCandidate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_applycandidate)
+通过RPC申请成为Candidate [del_applyCandidate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_applycandidate)
 
-通过IPC申请成为下一个Epoch的Candidate [del.applyCandidate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delapplycandidate)
+通过IPC申请成为Candidate [del.applyCandidate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delapplycandidate)
 
 提示:如果您的账户是锁定的,您需要[解锁您的账户](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
