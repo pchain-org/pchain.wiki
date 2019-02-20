@@ -17,7 +17,7 @@ HTTP based JSON-RPC API options:
   * `--rpccorsdomain` Comma separated list of domains from which to accept cross origin requests (browser enforced)
 
 You'll need to use your own programming environments' capabilities (libraries, tools, etc) to connect
-via HTTP to a Pchain node configured with the above flags and you'll need to speak [JSON-RPC](https://www.jsonrpc.org/specification)
+via HTTP to a Pchain node configured with the above flags and you'll need to speak [JSON-RPC](https://github.com/pchain-org/pchain/wiki/JSON-RPC)
 on all transports. You can reuse the same connection for multiple requests!
 
 When you launch pchain network,you need to add the options '--rpc'.
