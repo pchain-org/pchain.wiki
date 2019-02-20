@@ -6,7 +6,7 @@ EPOCH是Validator的更新周期,主网大约30天，测试网48小时.
 
 EPOCH 阶段| 操作
 ----------|-----
-0%~75% | applyCandidate, cancelCandidate
+0%~75% | 申请成为Candidate, 取消Candidate身份
 75%~100% | 禁止操作
 
 ## 选择一种方式与Pchain进行交互(RPC Or IPC)
