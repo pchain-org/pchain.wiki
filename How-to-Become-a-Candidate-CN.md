@@ -2,12 +2,12 @@ Pchain是一个基于PDBFT共识协议的区块链系统,为了系统的安全�
 
 EPOCH是Validator的更新周期,主网大约30天，测试网48小时.
 
-您可以申请成为Candidate.
+您可以申请成为Candidate，接受其他用户的委托，来参与Validator的投票竞选。
 
 EPOCH 阶段| 操作
 ----------|-----
 0%~75% | applyCandidate, cancelCandidate
-75%~100% | 进制操作
+75%~100% | 禁止操作
 
 ## 选择一种方式与Pchain进行交互(RPC Or IPC)
 请您阅读 [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain-CN)
@@ -59,11 +59,11 @@ IPC Console
 }
 ```
 
-##  申请成为下一个EPOCH的Candidate(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
+##  申请成为下一个Epoch的Candidate(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
 
-通过RPC申请成为下一个EPOCH的Candidate [del_applyCandidate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_applycandidate)
+通过RPC申请成为下一个Epoch的Candidate [del_applyCandidate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_applycandidate)
 
-通过IPC申请成为下一个EPOCH的Candidate [del.applyCandidate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delapplycandidate)
+通过IPC申请成为下一个Epoch的Candidate [del.applyCandidate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delapplycandidate)
 
 提示:如果您的账户是锁定的,您需要[解锁您的账户](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
@@ -80,10 +80,10 @@ IPC Console
 您可以查看您的交易状态通过 [getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
 
 
-## 取消下一个EPOCH的Candidate资格(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
-通过RPC取消下一个EPOCH的Candidate资格 [del_cancelCandidate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_cancelcandidate)
+## 取消Candidate身份(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
+通过RPC取消Candidate身份 [del_cancelCandidate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_cancelcandidate)
 
-通过IPC取消下一个EPOCH的Candidate资格 [del.cancelCandidate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delcancelcandidate)
+通过IPC取消Candidate身份 [del.cancelCandidate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delcancelcandidate)
 
 提示:如果您的账户是锁定的,您需要[解锁您的账户](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
