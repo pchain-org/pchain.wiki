@@ -1,8 +1,8 @@
 Pchain是一个基于PDBFT共识协议的区块链系统,为了系统的安全性考虑,我们需要定期更新Validators.
 
-EPOCH是Validator的更新周期,主网大约30天，测试网48小时.
+Epoch是Validator的更新周期,主网大约30天，测试网48小时.
 
-您可以通过投票成为validator,投票被分为两个阶段: Vote and Reveal Vote.
+您可以通过投票成为validator,投票被分为两个阶段: 暗标（Vote）和明标（Reveal Vote）.
 
 EPOCH 阶段| 操作
 ----------|-----
@@ -81,7 +81,7 @@ modules: admin:1.0 chain:1.0 debug:1.0 del:1.0 eth:1.0 miner:1.0 personal:1.0 rp
 
 通过IPC获得当前Epoch详情[tdm.getEpoch(currentEpochNumber)](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmgetepoch)
 
-您可以获得如下EPOCH详情
+您可以获得如下Epoch详情
 ```javascript
 IPC Console
 >var currentRpochNumber = tdm.getCurrentEpochNumber();
@@ -106,10 +106,10 @@ IPC Console
 }
 ```
 
-## 为下一个EPOCH Vote (vote_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_end_block)
-通过RPC为下一个EPOCH Vote [tdm_votenextepoch](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_votenextepoch)
+## 参与暗标 (vote_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_end_block)
+通过RPC参与暗标 [tdm_votenextepoch](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_votenextepoch)
 
-通过IPC为下一个EPOCH Vote [tdm.voteNextepoch](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmvotenextepoch)
+通过IPC参与明标 [tdm.voteNextepoch](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmvotenextepoch)
 
 提示:如果您的账户是锁定的,您需要[解锁您的账户](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
@@ -124,10 +124,10 @@ IPC Console
 您可以查看您的交易状态通过[getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
 
 
-## 为下一个EPOCH Reveal Vote (reveal_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= reveal_end_block)
-通过RPC为下一个EPOCH Reveal Vote [tdm_revealvote](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_revealvote)
+## 参与明标 (reveal_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= reveal_end_block)
+通过RPC参与明标 [tdm_revealvote](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_revealvote)
 
-通过IPC为下一个EPOCH Reveal Vote [tdm.revealVote](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmrevealvote)
+通过IPC参与明标 [tdm.revealVote](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmrevealvote)
 
 提示:如果您的账户是锁定的,您需要[解锁您的账户](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
@@ -146,7 +146,7 @@ IPC Console
 
 ## 获取下一个Epoch的Validators(reveal_end_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= end_block)
 
-您可以获取下一个EPOCH的Validators,以此来检查您是否成为了Validator.
+您可以获取下一个Epoch的Validators,以此来检查您是否成为了Validator.
 
 Get By RPC [tdm_getnextepochvalidators](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_getnextepochvalidators)
 
