@@ -109,7 +109,7 @@ IPC Console
 ## 参与暗标 (vote_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_end_block)
 通过RPC参与暗标 [tdm_votenextepoch](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_votenextepoch)
 
-通过IPC参与明标 [tdm.voteNextepoch](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmvotenextepoch)
+通过IPC参与暗标 [tdm.voteNextepoch](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmvotenextepoch)
 
 提示:如果您的账户是锁定的,您需要[解锁您的账户](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
