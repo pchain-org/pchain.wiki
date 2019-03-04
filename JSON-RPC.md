@@ -822,7 +822,7 @@ curl -X POST --data '{"jsonrpc":"2.0","method":"eth_getCode","params":["0xa94f53
 
 #### eth_sign
 
-The sign method calculates an pchain specific signature with: `sign(keccak256("\pchain Signed Message:\n" + len(message) + message)))`.
+The sign method calculates an pchain specific signature with: `sign(keccak256("\x19Ethereum Signed Message:\n" + len(message) + message)))`.
 
 By adding a prefix to the message makes the calculated signature recognisable as an pchain specific signature. This prevents misuse where a malicious DApp can sign arbitrary data (e.g. transaction) and use the signature to impersonate the victim.
 
