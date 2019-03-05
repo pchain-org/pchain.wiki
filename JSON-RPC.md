@@ -2745,6 +2745,7 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 #### chain_setBlockReward
 
 Set the Reward of each block for the CHILD CHAIN, only Child Chain Owner is allowed to send this tx. The Block Reward change will effect on the next block after this tx be mined.
+
 The Block Reward will be charged from Child Chain Address 0x0000000000000000000000000000000000000064 balance, which accept anyone to transfer their contribution
 
 ##### Parameters
