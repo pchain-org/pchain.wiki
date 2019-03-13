@@ -78,6 +78,7 @@ IPC Console
 ```
 
 You can check transaction status By [getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
+
 Importantly Noticed: Please go to [Join Candidate List](https://pchain.org/joinCandidate)to submit your instruction. Once your submission has been validated, you will be publicly listed on the Candidate list for Delegators to select. Detailed information increases your chances of convincing Delegators to support your candidacy. 
 
 ## Cancle A Candidate For Next Epoch(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
