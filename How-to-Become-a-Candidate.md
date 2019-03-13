@@ -79,14 +79,14 @@ IPC Console
 
 You can check transaction status By [getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
 
-**Importantly Noticed**: Please go to [Join Candidate List](https://pchain.org/joinCandidate) to submit your instruction. Once your submission has been validated, you will be publicly listed on the Candidate list for Delegators to select. Detailed information increases your chances of convincing Delegators to support your candidacy. 
+**Importantly Noticed**: Please go to [Join Candidate List](https://pchain.org/joinCandidate) to submit your introduction. Once your submission has been validated, you will be publicly listed on the Candidate list for Delegators to select. Detailed information increases your chances of convincing Delegators to support your candidacy. 
 
-## Cancle A Candidate For Next Epoch(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
+## Cancel A Candidate For Next Epoch(start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_start_block)
 cancelCandidate By RPC [del_cancelCandidate](https://github.com/pchain-org/pchain/wiki/JSON-RPC#del_cancelcandidate)
 
 cancelCandidate By IPC [del.cancelCandidate](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3delcancelcandidate)
 
-Tips:If your accounts are locked,you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
+Tips:If your accounts are locked, you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
 
 ```javascript
 IPC Console
