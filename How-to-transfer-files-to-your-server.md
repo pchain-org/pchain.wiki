@@ -1,4 +1,4 @@
-Suppose your directory is look like this:
+Suppose your directory looks like this:
 ```
 ubuntu@ip-172-31-11-45:~/pchain/prepare$ ls
 nodekey              priv_validator.json
