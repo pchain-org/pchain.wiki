@@ -20,6 +20,11 @@ tar -zxf pchain_mainnet_v1.0.02.tar.gz
 cp ~/pchain_mainnet_v1.0.02/scripts/updatefile.sh ~/pchain/scripts/
 cp ~/pchain_mainnet_v1.0.02/scripts/monitor.sh ~/pchain/scripts/
 ```
+Please make sure you have started pchain service.
+```
+cat /var/run/monitor.sh.pid
+```
+If it returns the pid, you are running pchain service, if not, please run `sudo /etc/init.d/pchainser start`
 Wait about 20 mins to check pchain's version again
 ```
 cd ~/pchain
