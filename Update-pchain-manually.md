@@ -1,0 +1,27 @@
+###check pchain's version
+```
+cd ~/pchain
+cat version
+```
+If the result is lower than `1.0.02`, please follow the steps bellow:
+```
+wget https://github.com/pchain-org/pchain/releases/download/v1.0.01/pchain_mainnet_v1.0.02.tar.gz -P ~
+cd ~
+md5sum pchain_mainnet_v1.0.02.tar.gz
+```
+The output will look like this:
+```
+cbb2fd4bf03a122cffdc34d61dfff925 pchain_mainnet_v1.0.02.tar.gz
+```
+Please make sure the hash is same with this.
+```
+tar -zxf pchain_mainnet_v1.0.02.tar.gz 
+cp ~/pchain_mainnet_v1.0.02/scripts/updatefile.sh ~/pchain/scripts/
+cp ~/pchain_mainnet_v1.0.02/scripts/monitor.sh ~/pchain/scripts/
+```
+Wait about 20 mins to check pchain's version again
+```
+cd ~/pchain
+cat version
+```
+If the output is `1.0.02`, you have finished this update.
