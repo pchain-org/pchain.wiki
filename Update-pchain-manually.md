@@ -19,15 +19,18 @@ Please make sure the hash is same with this.
 tar -zxf pchain_mainnet_v1.0.03.tar.gz 
 cp ~/pchain_mainnet_v1.0.03/scripts/updatefile.sh ~/pchain/scripts/
 cp ~/pchain_mainnet_v1.0.03/scripts/monitor.sh ~/pchain/scripts/
+cd ~/pchain
+./scripts/updatefile.sh
 ```
-Please make sure you have started pchain service.
-```
-cat /var/run/monitor.sh.pid
-```
-If it returns the pid, you are running pchain service, if not, please run `sudo /etc/init.d/pchainser start`
-Wait about 20 mins to check pchain's version again
+When the scripts finished, please check you pchain version again
 ```
 cd ~/pchain
 cat version
 ```
 If the output is `1.0.03`, you have finished this update.
+Please make sure you have started pchain service.
+```
+cat /var/run/monitor.sh.pid
+```
+If it returns the pid, you are running pchain service, if not, please run `sudo /etc/init.d/pchainser start`
+
