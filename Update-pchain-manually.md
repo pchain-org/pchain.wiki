@@ -1,8 +1,9 @@
-###check pchain's version
+First, please check pchain's version
 ```
 cd ~/pchain
 cat version
 ```
+If the result is `1.0.02`, you have already installed the latest verison.
 If the result is lower than `1.0.02`, please follow the steps bellow:
 ```
 wget https://github.com/pchain-org/pchain/releases/download/v1.0.01/pchain_mainnet_v1.0.02.tar.gz -P ~
