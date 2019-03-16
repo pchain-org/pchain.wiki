@@ -12,7 +12,7 @@ md5sum pchain_mainnet_v1.0.03.tar.gz
 ```
 The output will look like this:
 ```
-cbb2fd4bf03a122cffdc34d61dfff925 pchain_mainnet_v1.0.02.tar.gz
+0801b96ffc4f37148a63700d03395bec pchain_mainnet_v1.0.02.tar.gz
 ```
 Please make sure the hash is same with this.
 ```
