@@ -22,7 +22,7 @@ cp ~/pchain_mainnet_v1.0.03/scripts/monitor.sh ~/pchain/scripts/
 cd ~/pchain
 ./scripts/updatefile.sh
 ```
-When the scripts finished, please check you pchain version again
+When the scripts finished, please check your pchain version again
 ```
 cd ~/pchain
 cat version
