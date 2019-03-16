@@ -12,7 +12,7 @@ md5sum pchain_mainnet_v1.0.03.tar.gz
 ```
 The output will look like this:
 ```
-0801b96ffc4f37148a63700d03395bec pchain_mainnet_v1.0.02.tar.gz
+fec296262b1595b069ff83aa133cb0a4 pchain_mainnet_v1.0.03.tar.gz
 ```
 Please make sure the hash is same with this.
 ```
@@ -30,4 +30,4 @@ Wait about 20 mins to check pchain's version again
 cd ~/pchain
 cat version
 ```
-If the output is `1.0.02`, you have finished this update.
+If the output is `1.0.03`, you have finished this update.
