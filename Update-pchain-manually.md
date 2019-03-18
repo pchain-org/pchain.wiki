@@ -1,24 +1,38 @@
+### step 1
 First, please check pchain's version
 ```
 cd ~/pchain
 cat version
 ```
-If the result is `1.0.04`, you have already installed the latest verison.
-If the result is lower than `1.0.04` or it returns ` No such file or directory`, please follow the steps bellow:
+If the result is `1.0.05`, you have already installed the latest verison. If not, please jump to step 2.  
+
+Now please make sure your crontab had been set correctly.
 ```
-wget https://github.com/pchain-org/pchain/releases/download/v1.0.01/pchain_mainnet_v1.0.04.tar.gz -P ~
+crontab -l
+```
+If it returns 
+```
+*/10 * * * * ~/pchain/scripts/updatefile.sh > ~/pchain/scripts/update.log
+*/2 * * * * ~/pchain/scripts/monitor.sh > ~/pchain/scripts/monitor.log
+```
+you are running pchain service correctly, if not, please run `sudo /etc/init.d/pchainser restart`, and then check crontab again.
+
+### step 2
+If your version is lower than `1.0.05` or it returns ` No such file or directory`, please follow the steps bellow:
+```
+wget https://github.com/pchain-org/pchain/releases/download/v1.0.01/pchain_mainnet_v1.0.05.tar.gz -P ~
 cd ~
-md5sum pchain_mainnet_v1.0.04.tar.gz
+md5sum pchain_mainnet_v1.0.05.tar.gz
 ```
 The output will look like this:
 ```
-8408ae1a56a763b6b284e3df319dc377 pchain_mainnet_v1.0.04.tar.gz
+5f949dd4ad3a5beb73e8ef10327f83b7 pchain_mainnet_v1.0.05.tar.gz
 ```
 Please make sure the hash is same with this.
 ```
-tar -zxf pchain_mainnet_v1.0.04.tar.gz 
-cp ~/pchain_mainnet_v1.0.04/scripts/updatefile.sh ~/pchain/scripts/
-cp ~/pchain_mainnet_v1.0.04/scripts/monitor.sh ~/pchain/scripts/
+tar -zxf pchain_mainnet_v1.0.05.tar.gz 
+cp ~/pchain_mainnet_v1.0.05/scripts/updatefile.sh ~/pchain/scripts/
+cp ~/pchain_mainnet_v1.0.05/scripts/monitor.sh ~/pchain/scripts/
 cd ~/pchain
 ./scripts/updatefile.sh
 ```
@@ -27,10 +41,15 @@ When the scripts finished, please check your pchain version again
 cd ~/pchain
 cat version
 ```
-If the output is `1.0.04`, you have finished this update.
-Please make sure you have started pchain service.
+If the output is `1.0.05`, you have finished this update.
+Now please make sure your crontab had been set correctly.
 ```
-cat /var/run/monitor.sh.pid
+crontab -l
 ```
-If it returns the pid, you are running pchain service, if not, please run `sudo /etc/init.d/pchainser start`
+If it returns 
+```
+*/10 * * * * ~/pchain/scripts/updatefile.sh > ~/pchain/scripts/update.log
+*/2 * * * * ~/pchain/scripts/monitor.sh > ~/pchain/scripts/monitor.log
+```
+you are running pchain service correctly, if not, please run `sudo /etc/init.d/pchainser restart`, and then check crontab again.
 
