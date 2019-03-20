@@ -4,7 +4,7 @@ First, please check pchain's version
 cd ~/pchain
 cat version
 ```
-If the result is `1.0.05`, you have already installed the latest verison. If not, please jump to step 2.  
+If the result is `1.0.07`, you have already installed the latest verison. If not, please jump to step 2.  
 
 Now please make sure your crontab had been set correctly.
 ```
@@ -18,21 +18,21 @@ If it returns
 you are running pchain service correctly, if not, please run `sudo /etc/init.d/pchainser restart`, and then check crontab again.
 
 ### step 2
-If your version is lower than `1.0.05` or it returns ` No such file or directory`, please follow the steps bellow:
+If your version is lower than `1.0.07` or it returns ` No such file or directory`, please follow the steps bellow:
 ```
-wget https://github.com/pchain-org/pchain/releases/download/v1.0.01/pchain_mainnet_v1.0.05.tar.gz -P ~
+wget https://github.com/pchain-org/pchain/releases/download/v1.0.01/pchain_mainnet_v1.0.07.tar.gz -P ~
 cd ~
-md5sum pchain_mainnet_v1.0.05.tar.gz
+md5sum pchain_mainnet_v1.0.07.tar.gz
 ```
 The output will look like this:
 ```
-5f949dd4ad3a5beb73e8ef10327f83b7 pchain_mainnet_v1.0.05.tar.gz
+3eefeac363ba1f4b31dbf77046a1df51 pchain_mainnet_v1.0.07.tar.gz
 ```
 Please make sure the hash is same with this.
 ```
-tar -zxf pchain_mainnet_v1.0.05.tar.gz 
-cp ~/pchain_mainnet_v1.0.05/scripts/updatefile.sh ~/pchain/scripts/
-cp ~/pchain_mainnet_v1.0.05/scripts/monitor.sh ~/pchain/scripts/
+tar -zxf pchain_mainnet_v1.0.07.tar.gz 
+cp ~/pchain_mainnet_v1.0.07/scripts/updatefile.sh ~/pchain/scripts/
+cp ~/pchain_mainnet_v1.0.07/scripts/monitor.sh ~/pchain/scripts/
 cd ~/pchain
 ./scripts/updatefile.sh
 ```
