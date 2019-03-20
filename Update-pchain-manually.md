@@ -56,7 +56,7 @@ you are running pchain service correctly, if not, please run `sudo /etc/init.d/p
 ### step 3
 Please set the crontab manually
 ```
-crontab -u YourUserName ~/pchain/scripts/pchain.cron
+sudo crontab -u YourUserName ~/pchain/scripts/pchain.cron
 crontab -l
 ```
 it should return
