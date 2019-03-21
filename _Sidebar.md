@@ -14,7 +14,7 @@
 
 **Architecture and Design**
 - [Multi Chain](https://github.com/pchain-org/pchain/wiki/Multi-Chain)
-- [Reward Scheme](http://about:blank)
+- [Reward Scheme](https://github.com/pchain-org/pchain/wiki/Reward-Scheme)
 - [PDBFT Consensus Algorithm](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-Algorithm)
 - [PDBFT 2.0 Consensus Algorithm](https://github.com/pchain-org/pchain/wiki/PDBFT-2.0-Consensus-Algorithm)
 - [Delegation](https://github.com/pchain-org/pchain/wiki/Delegation)
