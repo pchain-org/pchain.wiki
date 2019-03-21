@@ -17,7 +17,7 @@
 - [Reward Scheme](http://about:blank)
 - [PDBFT Consensus Algorithm](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-Algorithm)
 - [PDBFT 2.0 Consensus Algorithm](https://github.com/pchain-org/pchain/wiki/PDBFT-2.0-Consensus-Algorithm)
-- [Delegation](http://about:blank)
+- [Delegation](https://github.com/pchain-org/pchain/wiki/Delegation)
 - [Smart data](http://about:blank)
 - [Dynamic Join-and-Exit-of Validator](https://github.com/pchain-org/pchain/wiki/Dynamic-Join-and-Exit-of-Validator)
 
