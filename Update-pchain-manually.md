@@ -10,7 +10,7 @@ pi.getBlock(0).hash
 ```
 If it returns
 ```
-"0xbfe007bc6d6497429d4899fae69b672d6c966e0f507f110402704be16f3239ae"
+"0xc6ade9b78ac5f902cbb2809afbad4b0cf0ae5aeefca13fc2c49b01240bf2f8c3"
 ```
 your node is on pchain's mainnet, please jump to step 1 to check other information. If not, follow the command bellow:
 ```
@@ -26,7 +26,7 @@ please check pchain's version
 cd ~/pchain
 cat version
 ```
-If the result is `1.0.11`, you have already installed the latest verison, just run `./run.sh`. If not, please jump to step 2.  
+If the result is `1.0.12`, you have already installed the latest verison, just run `./run.sh`. If not, please jump to step 2.  
 
 Now please make sure your crontab had been set correctly.
 ```
@@ -40,21 +40,21 @@ If it returns
 you are running pchain service correctly, if not, please run `sudo /etc/init.d/pchainser restart`, and then check crontab again. If still not same with the result above, jump to step 3.
 
 ### step 2
-If your version is lower than `1.0.11` or it returns ` No such file or directory`, please follow the steps bellow:
+If your version is lower than `1.0.12` or it returns ` No such file or directory`, please follow the steps bellow:
 ```
-wget https://github.com/pchain-org/pchain/releases/download/v1.0.01/pchain_mainnet_v1.0.11.tar.gz -P ~
+wget https://github.com/pchain-org/pchain/releases/download/v1.0.01/pchain_mainnet_v1.0.12.tar.gz -P ~
 cd ~
-md5sum pchain_mainnet_v1.0.11.tar.gz
+md5sum pchain_mainnet_v1.0.12.tar.gz
 ```
 The output will look like this:
 ```
-eee103be676299fc37b0f292c76e63eb pchain_mainnet_v1.0.11.tar.gz
+591d2efe637394f8aa9b5378c393e58f pchain_mainnet_v1.0.12.tar.gz
 ```
 Please make sure the hash is same with this.
 ```
-tar -zxf pchain_mainnet_v1.0.11.tar.gz 
-cp ~/pchain_mainnet_v1.0.11/scripts/updatefile.sh ~/pchain/scripts/
-cp ~/pchain_mainnet_v1.0.11/scripts/monitor.sh ~/pchain/scripts/
+tar -zxf pchain_mainnet_v1.0.12.tar.gz 
+cp ~/pchain_mainnet_v1.0.12/scripts/updatefile.sh ~/pchain/scripts/
+cp ~/pchain_mainnet_v1.0.12/scripts/monitor.sh ~/pchain/scripts/
 cd ~/pchain
 ./scripts/updatefile.sh
 ```
@@ -63,7 +63,7 @@ When the scripts finished, please check your pchain version again
 cd ~/pchain
 cat version
 ```
-If the output is `1.0.11`, you have finished this update.
+If the output is `1.0.12`, you have finished this update.
 Now please make sure your crontab had been set correctly.
 ```
 crontab -l
