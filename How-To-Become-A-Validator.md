@@ -19,16 +19,16 @@ EPOCH Phase| Operation
 ## Generate A New Account For PDBFT Reward
 
 ```shell
-$ pchain account new --keystore <Default_Datadir>/testnet/keystore
+$ pchain account new --keystore <Default_Datadir>/pchain/keystore
 ```
 
 
 ## Generate PDBFT priv_validator.json(Participation in consensus. If you have one,just skip this)
 ```
-$ pchain gen_priv_validator YourRewardAddress --datadir <Default_Datadir>/testnet
+$ pchain gen_priv_validator YourRewardAddress --datadir <Default_Datadir>/pchain
 ```
 
-After run the command ,you will get a file 'priv_validator.json' in the <Default_Datadir>/testnet directory (the default data directory is ~/.pchain on Linux)
+After run the command ,you will get a file 'priv_validator.json' in the <Default_Datadir>/pchain directory (the default data directory is ~/.pchain on Linux)
 ```json
 {
   "address": "06CD108AB24D663E465089846CDC9C587960CFB6",  //Your PDBFT Reward Address,you can change it
@@ -44,18 +44,6 @@ After run the command ,you will get a file 'priv_validator.json' in the <Default
 ```
 
 More details about 'priv_validator.json',please read [PDBFT-Consensus-JSON](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-JSON)
-
-## Launch Pchain Testnet With Option '--mine'
-
-Before you run the command below,you must finish the steps above
- 1. [Generate A New Account For PDBFT Reward](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator#generate-a-new-account-for-pdbft-reward)
- 2. [Generate PDBFT priv_validator.json](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator#generate-pdbft-priv_validatorjsonparticipation-in-consensus-if-you-have-onejust-skip-this)
-
-```
-$ pchain --testnet --mine
-```
-
-You can set your datadir by add options '--datadir', now you need to change Default_Datadir to your datadir
 
 ## Choose A Way To Interact With Pchain(RPC Or IPC)
 you can read [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain)
