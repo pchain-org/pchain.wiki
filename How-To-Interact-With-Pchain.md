@@ -15,6 +15,7 @@ HTTP based JSON-RPC API options:
   * `--rpcport` HTTP-RPC server listening port (default: 6969)
   * `--rpcapi` API's offered over the HTTP-RPC interface (default: "eth,net,web3",other APIs,"admin,chain, debug,del,miner,personal,tdm,txpool")
   * `--rpccorsdomain` Comma separated list of domains from which to accept cross origin requests (browser enforced)
+  * `--rpcvhosts value`      Comma separated list of virtual hostnames from which to accept requests (server enforced). Accepts '*' wildcard. (default: "localhost")
 
 You'll need to use your own programming environments' capabilities (libraries, tools, etc) to connect
 via HTTP to a Pchain node configured with the above flags and you'll need to speak [JSON-RPC](https://github.com/pchain-org/pchain/wiki/JSON-RPC)
