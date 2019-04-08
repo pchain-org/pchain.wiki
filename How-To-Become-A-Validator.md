@@ -9,6 +9,7 @@ EPOCH Phase| Operation
 75%~85% | Vote
 85%~95% | Reveal Vote
 95%~100% | Rotation in order and determine the Validators for next Epoch
+For more information, please check [tdm_getEpoch](https://github.com/pchain-org/pchain/wiki/JSON-RPC) to get the duration for vote.
 
 | Platform | Default Datadir Directory |
 |:-------|:--------|
@@ -16,119 +17,51 @@ EPOCH Phase| Operation
 | Mac | ~/Library/Pchain|
 | Windows | %APPDATA%\Pchain|
 
-## Generate A New Account For PDBFT Reward
-
-```shell
-$ pchain account new --keystore <Default_Datadir>/pchain/keystore
+### Prepare information
+In order to become a validator, you must have bls's pubkey and private key, you can use same bls keys both on main chain and child chain. Those information are included in file `priv_validator.json`, please copy it to `<datadir>/<chain_id>/`(eg. if you want to become child_0's validator, the file should copied to `~/pchain/.pchain/child_0/`)
+The file is look like this:
 ```
-
-
-## Generate PDBFT priv_validator.json(Participation in consensus. If you have one,just skip this)
-```
-$ pchain gen_priv_validator YourRewardAddress --datadir <Default_Datadir>/pchain
-```
-
-After run the command ,you will get a file 'priv_validator.json' in the <Default_Datadir>/pchain directory (the default data directory is ~/.pchain on Linux)
-```json
 {
-  "address": "06CD108AB24D663E465089846CDC9C587960CFB6",  //Your PDBFT Reward Address,you can change it
-  "consensus_priv_key": [
-    4,
-    "4A91B8C5868788FF0F7C2B779C144B2E95CC9AF1B00B49278576AC2F3E19D744"
-  ],
-  "consensus_pub_key": [
-    4,
-    "35F78038D5EBFA286D319EBEA3FD68C5A011696EE43EF5B7153CFDDEB7DE71BA4FC7D881382614D01B8169FB227AF7AB19B01A677A0349AE5B9D03F84CE6D2B06D53C596A7DB73485ACE3780283FE96B2CD90830C1422051B5D889E10FAEBBE96DC5F133A2E7ADD3554C3FA04BB1FE763826AD17CDB7171A3B9D4ABE24139E31"
-  ]
+        "address": "4CACBCBF218679DCC9574A90A2061BCA4A8D8B6C",
+        "consensus_priv_key": [
+                4,
+                "D8AF52E355CD070ED3401800CBC920B6E94F3C49B42808C3049BF7BDB1FA3B19"
+        ],
+        "consensus_pub_key": [
+                4,
+                "085586D41F70435700850E19B7DE54B3E793C5EC4C6EC502D19030EF4F2122823E5A765E56CBA7B4C57E50561F77B022313C39895CA303F3C95D7B7282412F334778B95ACE046A79AEA4DB148334527250C8895AC5DB80459BF5D367236B59AF2DB5C0254E30A6D8CD1FA10AB8A5D872F5EBD312D3160D3E4DD496973BDC75E0"
+        ]
 }
 ```
+We will take this file for example to show you how to become a validator.
 
-More details about 'priv_validator.json',please read [PDBFT-Consensus-JSON](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-JSON)
-
-## Choose A Way To Interact With Pchain(RPC Or IPC)
-you can read [How To Interact With Pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain)
-
-Recommend To Use IPC
+### Prepare vote hash and vote 
+Attach to pchain's console, and follow the command below:
 ```
-$pchain attach <datadir>/pchain.ipc // If you run pchain with '--testnet', pchain attach <datadir>/testnet/pchain.ipc
-
-Welcome to the Pchain JavaScript console!
-
-instance: pchain/darwin-amd64/go1.11.4
-coinbase: 0x06cd108ab24d663e465089846cdc9c587960cfb6
-at block: 0 (Thu, 01 Jan 1970 08:00:00 CST)
-datadir: /Users/skykingit/Library/Pchain
-modules: admin:1.0 chain:1.0 debug:1.0 del:1.0 eth:1.0 miner:1.0 personal:1.0 rpc:1.0 tdm:1.0 txpool:1.0 web3:1.0
->   //use pweb3 Javascript API
+var from = "4CACBCBF218679DCC9574A90A2061BCA4A8D8B6C"; //this is your own account
+var pubkey = "085586D41F70435700850E19B7DE54B3E793C5EC4C6EC502D19030EF4F2122823E5A765E56CBA7B4C57E50561F77B022313C39895CA303F3C95D7B7282412F334778B95ACE046A79AEA4DB148334527250C8895AC5DB80459BF5D367236B59AF2DB5C0254E30A6D8CD1FA10AB8A5D872F5EBD312D3160D3E4DD496973BDC75E0"; //this is the bls pubkey included in priv_validator.json
+var amount = "0x152d02c7e14af7000000"; //this is the amount you wanna deposit
+var salt = "ilovepchain"; //this string can be whatever you like
+web3.getVoteHash(from,pubkey,amount,salt);
+//"0x4dcb9f6e059051c58cc06ee0c038af4bffc18e85983540a72012bce56d2c37ec"
 ```
-
-[pweb3 Javascript API](https://github.com/pchain-org/pweb3/wiki/JavaScript-API)
-
-
-## Get Current Epoch Details
-Get the Epoch Details By RPC [tdm_getEpoch(currentEpochNumber)](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_getepoch)
-
-Get the Epoch Details By IPC [tdm.getEpoch(currentEpochNumber)](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmgetepoch)
-
-you can get the Epoch Details
-```javascript
-IPC Console
->var currentRpochNumber = tdm.getCurrentEpochNumber();
->tdm.getEpoch(currentRpochNumber);
-{
-  end_block: 328584,
-  end_time: "0001-01-01T00:00:00Z",
-  number: 1,
-  reveal_end_block: 320794,
-  reveal_start_block: 305217,
-  reward_per_block: 1330744769484664000,
-  start_block: 172801,
-  start_time: "2019-01-24T08:08:20.97Z",
-  status: 3,
-  validators: [{
-      address: "0x8f014d412022c8b7558adce1932bf02aa33f0183",
-      public_key: "53E8D63D3904F32EED8D6FE9CCDF4601E7223200334301BAD321139EB2EE13B313B3E4A126844A6C917FA6207D16CC2F049B6C0E163C6685F8AF758D5DDF39706F837CE1E93FDFF65DF6B4225F76CE196499D659333C0D28357CE7327EA7CFDE8D3EED91CCDDC77C1EFAAC9E59BD85B46DA1F8A0803019934D359FEC0E5FEB29",
-      voting_power: 2.6912897304777747e+23
-  }],
-  vote_end_block: 305216,
-  vote_start_block: 289639
-}
+Now copy this return hash and remember all the parameters you set.
+When pchain enter the vote duration, you can sent your vote by RPC [tdm_voteNextEpoch](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_votenextepoch). Suppose you want to vote chain child_0, the rpc should look like this:
 ```
-
-## Vote For Next Epoch(vote_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= vote_end_block)
-Vote By RPC [tdm_votenextepoch](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_votenextepoch)
-
-Vote By IPC [tdm.voteNextepoch](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmvotenextepoch)
-
-Tips:If your accounts are locked,you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
-
-```javascript
-IPC Console
->var from = "0xFD6AA07FF92907886B10B8E8863DDF8BA1902109";
->var voteHash = "0xa394508546db4256283598119da9638fdb62655572722c6e2abea5f150512f2d";
->tdm.voteNextEpoch(from,voteHash);
->0xab258f6c0d3cbcf1e8b2735033045147e23db1577917cc6f0c95ee9747aaffcf
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"tdm_voteNextEpoch","params":["0x4CACBCBF218679DCC9574A90A2061BCA4A8D8B6C", "0x4dcb9f6e059051c58cc06ee0c038af4bffc18e85983540a72012bce56d2c37ec"],"id":1}' localhost:6969/child_0
 ```
+Remember the return hash and wait for pchain enter reveal vote duration.
 
-You can check transaction status By [getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
-
-
-## Reveal Vote For Next Epoch(reveal_start_block  <= [currentBlockNumber](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethblocknumber) <= reveal_end_block)
-Reveal Vote By RPC [tdm_revealvote](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_revealvote)
-
-Reveal Vote By IPC [tdm.revealVote](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3tdmrevealvote)
-
-Tips:If your accounts are locked,you need to [Unlock Your Account](https://github.com/pchain-org/pchain/wiki/Managing-Your-Accounts#unlock-your-account)
-
-```javascript
-IPC Console
->var from = "0xB3544059698177F14968D29A25AFD0D6D65F4534";
->var pubkey = "04A77BB50F7D3993CC6485CAABF8FE1980EDAAE88635A1FCB6EFE577D4C10166F0BA4D9C1AC53461FE3332292DDC8594C92E0E4D2C0CEEE0F74D8D67ACD8E391B1";
->var amount = "0x152D02C7E14AF6800000";
->var salt = "salt":
->var signature = "0x6e5ea219800849592e67f76d45742a29c42a20b0b9d853facf32ac788591869e3db50a10770d88b93f24d2f6efed8acd220bce6442db7a2fbadfdada2d2cde73";
->tdm.revealVote(from,voteHash);
->0xab258f6c0d3cbcf1e8b2735033045147e23db1577917cc6f0c95ee9747aaffcf
+### reveal vote
+Send [chain_signAddress RPC](https://github.com/pchain-org/pchain/wiki/JSON-RPC#chain_signAddress) to generate bls signature.
+```
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"chain_signAddress","params":["0x4CACBCBF218679DCC9574A90A2061BCA4A8D8B6C", "0xD8AF52E355CD070ED3401800CBC920B6E94F3C49B42808C3049BF7BDB1FA3B19"],"id":1}' localhost:6969/testnet
+{"jsonrpc":"2.0","id":1,"result":"0x1214608bcdf2e464b2d37d19b1b671482253e275d33079264045253fbb18689385ac0d5b4128d0c593211588deafd9ea2507b4858bdd42aaef3999045c0407ae"}
+```
+Remember the return hash.
+When pchain enter the vote duration, you can sent your vote by RPC [tdm_revealvote](https://github.com/pchain-org/pchain/wiki/JSON-RPC#tdm_revealvote).Suppose you want to vote chain child_0, the rpc should look like this:
+```
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"tdm_revealVote","params":["0x4CACBCBF218679DCC9574A90A2061BCA4A8D8B6C", "085586D41F70435700850E19B7DE54B3E793C5EC4C6EC502D19030EF4F2122823E5A765E56CBA7B4C57E50561F77B022313C39895CA303F3C95D7B7282412F334778B95ACE046A79AEA4DB148334527250C8895AC5DB80459BF5D367236B59AF2DB5C0254E30A6D8CD1FA10AB8A5D872F5EBD312D3160D3E4DD496973BDC75E0", "0x152d02c7e14af7000000", "ilovepchain", "0x1214608bcdf2e464b2d37d19b1b671482253e275d33079264045253fbb18689385ac0d5b4128d0c593211588deafd9ea2507b4858bdd42aaef3999045c0407ae"],"id":1}' localhost:6969/child_0
 ```
 
 You can check transaction status By [getTransactionReceipt](https://github.com/pchain-org/pweb3/wiki/JavaScript-API#web3ethgettransactionreceipt)
@@ -143,7 +76,5 @@ Get By IPC [tdm.getNextEpochValidators](https://github.com/pchain-org/pweb3/wiki
 
 ```javascript
 IPC Console
->tdm.getNextEpochValidators();
+>tdm.getNextEpochValidators()
 ```
-
-
