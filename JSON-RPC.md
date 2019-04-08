@@ -2945,7 +2945,7 @@ none
 
 ##### Returns
 
-`epochNumber`, int - current epoch number
+`epochNumber`, hex string - current epoch number
 
 ##### Example
 ```js
@@ -2956,7 +2956,7 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
 {
   "id":1,
   "jsonrpc": "2.0",
-  "result": 1
+  "result": "0x0" // Epoch 0
 }
 ```
 
@@ -2968,11 +2968,11 @@ Returns the epoch details
 
 ##### Parameters
 
-1. `number`, int - epoch number
+1. `number`, hex string - epoch number
 
 ```js
 params: [
-   "1",
+   "0x0",
 ]
 ```
 
@@ -2983,17 +2983,17 @@ params: [
 ##### Example
 ```js
 // Request
-curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"tdm_getEpoch","params":[1],"id":1}'
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"tdm_getEpoch","params":["0x0"],"id":1}'
 
 // Result
 {
   "id":1,
   "jsonrpc": "2.0",
   "result": {
-      "number": 0,
-      "reward_per_block": 0,
-      "start_block": 0,
-      "end_block": 2592000,
+      "number": "0x0",
+      "reward_per_block": "0x454f4a543d46b786",
+      "start_block": "0x0",
+      "end_block": "0xa0668",
       ...
    }
 }
@@ -3023,14 +3023,14 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
   "id":1,
   "jsonrpc": "2.0",
   "result": {
-    "vote_for_epoch": 1,
-    "start_block": 601,
-    "end_block": 1182,
+    "vote_for_epoch": "0x1",
+    "start_block": "0x601",
+    "end_block": "0x1182",
     "votes": [
       {
         "address": "0xf4050fe211a5d819fb191a429474f30a00615cf9",
         "public_key": "00B64CC58F49BC1BCE9EE5794F85E6858B88B2AEB9E3B6CB4C4EDC5AFB3597D901187D70975C9A26C52908C9DC4D1334935D33FC18D89A3E858598A4D6C128E165AE684629B5D3595E00CC6D402340DCB60664A9BEFA24FE44CEDAF9A505550D7430CC66C0FE4B6931518DAEA6F639B2BC6A7537D8B68F78A45EF0E9C19ACE82",
-        "amount": 200,
+        "amount": "0x200",
         "salt": "ABCD",
         "vote_hash": "0x9d861ed720a51396a7ba2b5c05db04924d96ed9e81781641bfbd343d4df3dd0e",
         "tx_hash": "0x919a3b45bbda8f0622515405b2a6ffab2653fef3567c405338f19ab229d65fcc"
@@ -3067,7 +3067,7 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
         {
             "address": "0xf4050fe211a5d819fb191a429474f30a00615cf9",
             "public_key": "00B64CC58F49BC1BCE9EE5794F85E6858B88B2AEB9E3B6CB4C4EDC5AFB3597D901187D70975C9A26C52908C9DC4D1334935D33FC18D89A3E858598A4D6C128E165AE684629B5D3595E00CC6D402340DCB60664A9BEFA24FE44CEDAF9A505550D7430CC66C0FE4B6931518DAEA6F639B2BC6A7537D8B68F78A45EF0E9C19ACE82",
-            "voting_power": 200
+            "voting_power": "0x200"
         }
     ]
 }
