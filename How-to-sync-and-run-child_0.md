@@ -8,7 +8,8 @@ mkdir ~/pchain/.pchain/child_0
 cp ~/child_0_config/*.json ~/pchain/.pchain/child_0/
 cd ~/pchain
 sudo killall -9 pchain
-sudo ./bin/pchain --datadir=~/pchain/.pchain init ~/pchain/.pchain/child_0/eth_genesis.json child_0
+sudo chmod -R 777 ~/pchain
+./bin/pchain --datadir=~/pchain/.pchain init ~/pchain/.pchain/child_0/eth_genesis.json child_0
 ./run.sh
 ```
 Wait a few seconds and enter child_0's console
