@@ -19,6 +19,12 @@ For more information, please check [tdm_getEpoch](https://github.com/pchain-org/
 
 ### Prepare information
 In order to become a validator, you must have bls's pubkey and private key, you can use same bls keys both on main chain and child chain. Those information are included in file `priv_validator.json`, please copy it to `<datadir>/<chain_id>/`(eg. if you want to become child_0's validator, the file should copied to `~/pchain/.pchain/child_0/`)
+
+If you don't have one, please follow the step:
+```
+./bin/pchain --datadir .pchain account new
+./bin/pchain --datadir .pchain gen_priv_validator youraddress
+```
 The file is look like this:
 ```
 {
