@@ -6,6 +6,10 @@ tar -zxf testnet_config.tar.gz
 mkdir -p ~/pchain-testnet/.pchain/child_0 ~/pchain-testnet/bin/
 cp ~/testnet_config/pchain ~/pchain-testnet/bin/
 cp ~/testnet_config/*.json ~/pchain-testnet/.pchain/child_0/
+
+cd cd ~/pchain-testnet
+./bin/pchain --datadir .pchain  init .pchain/child_0/eth_genesis.json child_0
+
 ```
 
 Init testnet child_0
