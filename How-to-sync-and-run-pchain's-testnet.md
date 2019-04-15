@@ -18,7 +18,7 @@ Run pchain testnet
 ```
 (./bin/pchain --datadir=.pchain --testnet --rpc --rpcapi=eth,web3,admin,tdm,miner,personal,chain,txpool,del --gcmode=archive --rpcvhosts=* --rpcaddr=0.0.0.0 --childChain=child_0 > /dev/null &)
 ```
-Note: you can replace the `--rpcvhosts=*` to `--rpcvhosts=yourlocalip` to limit the ip which can connect to your pchain testnet node. 
+
 
 Attach to child_0's console
 ```
