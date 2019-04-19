@@ -136,3 +136,5 @@ Candidate可以接收其他delegators委托的PI,以此来增加自己的States�
 
 请阅读Wiki [创建只有一个validator的私网](https://github.com/pchain-org/pchain/wiki/Operating-A-Private-Network-With-A-Single-Validator)
 
+### 运行pchain testnet
+请阅读本[指南](https://github.com/pchain-org/pchain/wiki/How-to-sync-and-run-pchain's-testnet)
