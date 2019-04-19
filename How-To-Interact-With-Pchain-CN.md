@@ -21,7 +21,7 @@
 ```shell
 $ pchain --rpc --rpcapi "db,eth,net,web3,admin,tdm,miner,personal,chain,txpool" 
 ```
-如果您在运行Pchain测试网,请添加选项'--testnet'
+如果您在运行Pchain主网,请添加选项'--pchain'
 
 默认 JSON-RPC URL:
 
@@ -36,7 +36,7 @@ $ pchain --rpc --rpcapi "db,eth,net,web3,admin,tdm,miner,personal,chain,txpool"
 当您运行Pchain成功后
 
 ```shell
-$ pchain attach <datadir>/pchain.ipc   // If you run pchain with '--testnet', pchain attach <datadir>/testnet/pchain.ipc 
+$ pchain attach <datadir>/pchain.ipc   // If you run pchain with '--pchain', pchain attach <datadir>/pchain/pchain.ipc 
 
 Welcome to the Pchain JavaScript console!
 
