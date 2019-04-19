@@ -75,7 +75,7 @@ $ pchain version
 //1.0.2
 ```
 
-同步并运行testnet
+### 同步并运行testnet
 如果您想测试智能合约，最好先在testnet上部署它。您可以按照[本指南](https://github.com/pchain-org/pchain/wiki/How-to-sync-and-run-pchain's-testnet)运行pchain的testnet。
 
 您可以从我们的测试网获得免费的tPI(https://testnet.pchain.org/vfaucet.html)。
