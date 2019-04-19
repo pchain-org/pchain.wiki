@@ -66,22 +66,22 @@ make pchain
 ```
 想了解更多Pchain命令行选项,请参照[CLI Wiki page](https://github.com/pchain-org/pchain/wiki/Command-Line-Options)
 
-### 请检查您的pchain客户端版本号(最新版本号:0.9.0-test2.4)
+### 请检查您的pchain客户端版本号(最新版本号:1.0.2)
 
 ```
 $ pchain version
-//0.9.0-test2.4
+//1.0.2
 ```
+
+同步并运行testnet
+如果您想测试智能合约，最好先在testnet上部署它。您可以按照本指南运行pchain的testnet。
+
+您可以从我们的测试网获得免费的tPI。
 
 ### Pchain主网全节点
 
-Pchain主网即将发布,敬请期待.
-
-
-### Pchain测试网全节点
-
 ```
-$ pchain --testnet
+$ pchain
 ```
 
 您可以设置自定义的数据目录，通过命令行选项 '--datadir yourOwnDirectory'
@@ -92,7 +92,7 @@ $ pchain --testnet
 通过在命令行最后添加 '&',Pchain客户端将会在后台运行
 
 ```
-$ pchain --testnet  &
+$ nohup pchain &
 ```
 
 | 平台 | 默认数据目录|
@@ -100,12 +100,6 @@ $ pchain --testnet  &
 | Linux | ~/.pchain |
 | Mac | ~/Library/Pchain|
 | Windows | %APPDATA%\Pchain|
-
-指定`--testnet` 选项，系统会略微改变您的pchain默认配置:
-
- * 取代默认的数据目录,pchain将新建一个`testnet`子目录 (`<Default_Datadir>/testnet`). 
-
- * 不再连接pchain的主网，客户端会连接到测试网,测试网使用不同的 ‘P2P bootnodes’, 不同的 ‘network IDs’ 和 ‘genesis states’.
 
 ### 如何与Pchain进行交互(RPC 或者 IPC控制台)
 
