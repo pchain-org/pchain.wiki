@@ -64,7 +64,7 @@ make pchain
 ./bin/pchain --help
 
 ```
-如果你想在Windows下构建和运行pchain（不推荐），你可以参考[Build并启动pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
+如果您想在Windows下构建和运行pchain（不推荐），您可以参考[Build并启动pchain](https://github.com/pchain-org/pchain/wiki/Build-and-start-pchain)
 
 想了解更多Pchain命令行选项,请参照[CLI Wiki page](https://github.com/pchain-org/pchain/wiki/Command-Line-Options)
 
