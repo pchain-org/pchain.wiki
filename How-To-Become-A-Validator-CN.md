@@ -45,7 +45,7 @@ $ pchain gen_priv_validator YourRewardAddress --datadir <Default_Datadir>/pchain
 
 更多细节关于 'priv_validator.json',请阅读 [PDBFT-Consensus-JSON](https://github.com/pchain-org/pchain/wiki/PDBFT-Consensus-JSON)
 
-## 启动Pchain测试网时,添加选项'--mine'
+## 启动Pchain主网时,添加选项'--mine'
 
 在您执行如下命令之前,您必须完成以上两步:
  1. [生成一个新的账户来接收PDBFT奖励](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator-CN#%E7%94%9F%E6%88%90%E4%B8%80%E4%B8%AA%E6%96%B0%E7%9A%84%E8%B4%A6%E6%88%B7%E6%9D%A5%E6%8E%A5%E6%94%B6pdbft%E5%A5%96%E5%8A%B1)
