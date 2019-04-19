@@ -19,16 +19,16 @@ EPOCH 阶段| 操作
 ## 生成一个新的账户来接收PDBFT奖励
 
 ```shell
-$ pchain account new --keystore <Default_Datadir>/testnet/keystore
+$ pchain account new --keystore <Default_Datadir>/pchain/keystore
 ```
 
 
 ## 生成 PDBFT priv_validator.json(用于参与共识. 如果您已经有此文件,请跳过)
 ```
-$ pchain gen_priv_validator YourRewardAddress --datadir <Default_Datadir>/testnet
+$ pchain gen_priv_validator YourRewardAddress --datadir <Default_Datadir>/pchain
 ```
 
-运行此命令后,您会得到一个文件'priv_validator.json'，此文件在 <Default_Datadir>/testnet 目录 (Linux的默认目录 ~/.pchain)
+运行此命令后,您会得到一个文件'priv_validator.json'，此文件在 <Default_Datadir>/pchain 目录 (Linux的默认目录 ~/.pchain)
 ```json
 {
   "address": "06CD108AB24D663E465089846CDC9C587960CFB6",  //Your PDBFT Reward Address,you can change it
@@ -52,7 +52,7 @@ $ pchain gen_priv_validator YourRewardAddress --datadir <Default_Datadir>/testne
  2. [生成 PDBFT priv_validator.json](https://github.com/pchain-org/pchain/wiki/How-To-Become-A-Validator-CN/_edit#%E7%94%9F%E6%88%90-pdbft-priv_validatorjson%E7%94%A8%E4%BA%8E%E5%8F%82%E4%B8%8E%E5%85%B1%E8%AF%86-%E5%A6%82%E6%9E%9C%E6%82%A8%E5%B7%B2%E7%BB%8F%E6%9C%89%E6%AD%A4%E6%96%87%E4%BB%B6%E8%AF%B7%E8%B7%B3%E8%BF%87)
 
 ```
-$ pchain --testnet --mine
+$ pchain --pchain --mine
 ```
 您可以通过添加选项'--datadir',来设置您的自定义数据文件夹. 此时您需要改变本页命令中的Default_Datadir为您的自定义文件夹.
 
@@ -61,7 +61,7 @@ $ pchain --testnet --mine
 
 推荐使用IPC
 ```
-$pchain attach <datadir>/pchain.ipc // If you run pchain with '--testnet', pchain attach <datadir>/testnet/pchain.ipc
+$pchain attach <datadir>/pchain.ipc // If you run pchain with '--pchain', pchain attach <datadir>/pchain/pchain.ipc
 
 Welcome to the Pchain JavaScript console!
 
