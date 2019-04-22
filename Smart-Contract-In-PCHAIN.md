@@ -35,7 +35,7 @@ https://github.com/ethereum/web3.js
     function getKeyword() public constant returns(uint256 k){
         k = keyword;
     } 
-    } 
+   } 
 
 
 6.2 Deploy contract with web3(Javascript Demo)
