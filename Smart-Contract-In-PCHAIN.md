@@ -4,9 +4,9 @@ Smart Contract In PCHAIN
 
 2.PCHAIN Smart Contract Language: Solidity Language
 
-2.1Now PCHAIN testnet 1.0 only support solidity version 0.3.0
+  2.1Now PCHAIN testnet 1.0 only support solidity version 0.3.0
 
-https://solidity.readthedocs.io/en/latest/
+  https://solidity.readthedocs.io/en/latest/
 
 3.PCHAIN inherits the RPC of Ethereum
 
