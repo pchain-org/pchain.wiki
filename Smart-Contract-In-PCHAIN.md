@@ -10,7 +10,7 @@ https://solidity.readthedocs.io/en/latest/
 
 3.PCHAIN inherits the RPC of Ethereum
 
-https://github.com/ethereum/wiki/wiki/JSON-RPC
+https://github.com/pchain-org/pchain/wiki/JSON-RPC
 
 4.PCHAIN Javascript API
 
