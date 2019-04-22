@@ -36,7 +36,53 @@ contract Helloworld{
         k = keyword;
     }
 }
+
+
+   
+6.2 Deploy contract with web3(Javascript Demo)
+   
+   var helloworldContract = web3.eth.contract( ContractABI);
+var helloworld = helloworldContract.new(
+   {
+     from: YourAddress, 
+     data: ContractBytecode,
+     gas: '4700000'
+   }, function (e, contract){
+     console.log(e, contract);
+     if (typeof contract.address !== 'undefined') {
+         console.log('Contract mined! address: ' + contract.address + ' transactionHash: ' + contract.transactionHash);
+   }
+})   
     
+
+6.3 Interact with contract (Javascript Demo)
+    
+    var YourContract = web3.eth.contract(ContractABI);
+var  contractInstance = YourContract.at(ContractAddress);
+contractInstance.defaultCallObject = {};
+contractInstance.defaultTransactionObject = {gas: 4100000, value: 0,from:yourAddress};
+
+//set keyword
+contractInstance.set.sendTransaction(666, contractInstance.defaultTransactionObject, function(err, hash){
+    if(!err){
+        console.log(err);
+    }else{
+        console.log(hash);
+    }
+        
+});
+
+//get keyword
+contractInstance.getKeyword.call(contractInstance.defaultCallObject, function(err, result){
+    if(!err){
+        console.log(err);
+    }else{
+        console.log(result);
+    }
+});    
+     
+
+
 
 
 
