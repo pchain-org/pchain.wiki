@@ -34,25 +34,27 @@ https://github.com/ethereum/web3.js
 
     function getKeyword() public constant returns(uint256 k){
         k = keyword;
-    }
- }
+    } 
+ } 
+    
 
 
    
 6.2 Deploy contract with web3(Javascript Demo)
    
-   var helloworldContract = web3.eth.contract( ContractABI);
-   var helloworld = helloworldContract.new(
+   var helloworldContract = web3.eth.contract( ContractABI); 
+
+   var helloworld = helloworldContract.new(  
     {
      from: YourAddress, 
-     data: ContractBytecode,
-     gas: '4700000'
-    }, function (e, contract){
-     console.log(e, contract);
-     if (typeof contract.address !== 'undefined') {
-         console.log('Contract mined! address: ' + contract.address + ' transactionHash: ' + contract.transactionHash);
-    }
- })   
+     data: ContractBytecode, 
+     gas: '4700000' 
+    }, function (e, contract){ 
+     console.log(e, contract); 
+     if (typeof contract.address !== 'undefined') { 
+         console.log('Contract mined! address: ' + contract.address + ' transactionHash: ' + contract.transactionHash); 
+    } 
+ }) 
     
 
 6.3 Interact with contract (Javascript Demo)
