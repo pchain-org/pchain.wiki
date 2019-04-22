@@ -14,7 +14,7 @@ https://github.com/ethereum/wiki/wiki/JSON-RPC
 
 4.PCHAIN Javascript API
 
-https://github.com/ethereum/web3.js
+https://github.com/pchain-org/pweb3
 
 5.Solidity IDE : remix (Recommend Firefox Browser) http://remix.ethereum.org/#optimize=false&version=soljson-v0.4.25+commit.59dbf8f1.js
 
