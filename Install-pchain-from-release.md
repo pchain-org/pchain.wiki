@@ -42,4 +42,5 @@ cd ~/pchain
 ```
 If the returned number changes continiously, you are running pchain successfully. 
 
-You can check our latest height from our [Monitor](monitor.pchain.org) and [PIscan](https://piscan.pchain.org/).
+You can check our latest height from our [Monitor](monitor.pchain.org) and [PIscan](https://piscan.pchain.org/). 
+For more information, please go to [readme](https://github.com/pchain-org/pchain).
