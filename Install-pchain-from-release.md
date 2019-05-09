@@ -12,7 +12,8 @@ cp ~/pchain_mainnet_v1.0.17/run.sh ~/pchain/
 cd pchain
 ./run.sh
 ```
-After this, you can [interact with pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain)
+After this, you can [interact with pchain](https://github.com/pchain-org/pchain/wiki/How-To-Interact-With-Pchain). 
+
 The hash of block 0 on mainnet is "0xc6ade9b78ac5f902cbb2809afbad4b0cf0ae5aeefca13fc2c49b01240bf2f8c3".
 
 ### Start auto-update service
