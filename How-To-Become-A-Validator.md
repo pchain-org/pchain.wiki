@@ -18,7 +18,7 @@ For more information, please check [tdm_getEpoch](https://github.com/pchain-org/
 | Windows | %APPDATA%\Pchain|
 
 ### Prepare information
-In order to become a validator, you must have bls's pubkey and private key, you can use same bls keys both on main chain and child chain. Those information are included in file `priv_validator.json`, please copy it to `<datadir>/<chain_id>/`(eg. if you want to become child_0's validator, the file should copied to `~/pchain/.pchain/child_0/`)
+In order to become a validator, you must have bls's pubkey and private key, you can use same bls keys both on main chain and child chain. Those information are included in file `priv_validator.json`, please copy it to `<datadir>/<chain_id>/`(eg. if you want to become child_0's validator, the file should copied to `~/pchain/.pchain/child_0/`. Please restart your pchain after copy the file.)
 
 If you don't have an account, please follow the step:
 ```
@@ -28,6 +28,7 @@ If you don't have bls keys, please follow the step:
 ```
 ./bin/pchain --datadir .pchain gen_priv_validator youraddress
 ```
+This command will create a json file under datadir, please copy it to `datadir/chainid/` and restart pchain. 
 The file is look like this:
 ```
 {
