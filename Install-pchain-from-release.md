@@ -16,6 +16,8 @@ After this, you can [interact with pchain](https://github.com/pchain-org/pchain/
 
 The hash of block 0 on mainnet is "0xc6ade9b78ac5f902cbb2809afbad4b0cf0ae5aeefca13fc2c49b01240bf2f8c3".
 
+If you wanna run pchain's child chain, please follow this [guide](https://github.com/pchain-org/pchain/wiki/How-to-sync%20and%20run-child_0).
+
 ### Start auto-update service
 We recommend you to start pchain auto-update service, so you don't need to update pchain manually after we release a new version.
 ```
