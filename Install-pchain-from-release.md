@@ -3,7 +3,7 @@ Install latest pchain from release, the latest version can be find from [here](h
 ### Install pchain
 Suppose the latest version is v1.0.17, you should run:
 ```
-wget https://github.com/pchain-org/pchain/releases/download/v1.0.10/pchain_mainnet_v1.0.17.tar.gz -P ~
+wget https://github.com/pchain-org/pchain/releases/download/v1.0.17/pchain_mainnet_v1.0.17.tar.gz -P ~
 tar -zxf pchain_mainnet_v1.0.17.tar.gz 
 cd ~
 mkdir -p pchain/log pchain/bin pchain/.pchain pchain/scripts
