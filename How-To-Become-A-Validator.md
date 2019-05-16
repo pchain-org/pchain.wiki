@@ -45,6 +45,28 @@ The file is look like this:
 ```
 We will take this file for example to show you how to become a validator.
 
+Note, the datadir directory structure should look like this:
+```
+datadir/
+   -chaininfo.db/    
+   -config.toml  
+   -nodekey    
+   -nodes/    
+   -tx3cache/
+   -pchain/
+     -data/  
+     -geth/  
+     -pchain.ipc  
+     -priv_validator.json             //this file contains bls keys
+     -keystore/                       //you should put your keystore file (file name usually starts with 'UTC') under here
+   -child_0/
+     -data/  
+     -geth/  
+     -pchain.ipc  
+     -priv_validator.json             //this file contains bls keys
+     -keystore/                       //you should put your keystore file (file name usually starts with 'UTC') under here
+```
+
 ### Prepare vote hash and vote 
 Attach to pchain's console, and follow the command below:
 ```
