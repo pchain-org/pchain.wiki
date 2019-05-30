@@ -1,4 +1,5 @@
 Install latest pchain from release, the latest version can be find from [here](https://github.com/pchain-org/pchain/releases).  
+Remember open port 30308 tcp&udp on your instance.
 
 ### Install pchain
 Suppose the latest version is v1.0.17, you should run:
