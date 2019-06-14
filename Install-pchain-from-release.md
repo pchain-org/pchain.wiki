@@ -24,7 +24,7 @@ We recommend you to start pchain auto-update service, so you don't need to updat
 ```
 sudo apt-get install jq
 cd ~
-cp ~/pchain_mainnet_v1.0.19/pchain.cron ~/pchain
+cp ~/pchain_mainnet_v1.0.19/pchain.cron ~/pchain/scripts/
 cp ~/pchain_mainnet_v1.0.19/scripts/* ~/pchain/scripts/
 sudo crontab -u YourUserName ~/pchain/scripts/pchain.cron 
 crontab -l
