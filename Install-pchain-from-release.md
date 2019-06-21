@@ -2,14 +2,14 @@ Install latest pchain from release, the latest version can be find from [here](h
 Remember open port 30308 tcp&udp on your instance.
 
 ### Install pchain
-Suppose the latest version is v1.0.19, you should run:
+Suppose the latest version is v1.0.23, you should run:
 ```
-wget https://github.com/pchain-org/pchain/releases/download/v1.0.19/pchain_mainnet_v1.0.19.tar.gz -P ~
-tar -zxf pchain_mainnet_v1.0.19.tar.gz 
+wget https://github.com/pchain-org/pchain/releases/download/v1.0.23/pchain_mainnet_v1.0.23.tar.gz -P ~
+tar -zxf pchain_mainnet_v1.0.23.tar.gz 
 cd ~
 mkdir -p pchain/log pchain/bin pchain/.pchain pchain/scripts
-cp ~/pchain_mainnet_v1.0.19/pchain ~/pchain/bin/
-cp ~/pchain_mainnet_v1.0.19/run.sh ~/pchain/
+cp ~/pchain_mainnet_v1.0.23/pchain ~/pchain/bin/
+cp ~/pchain_mainnet_v1.0.23/run.sh ~/pchain/
 cd pchain
 ./run.sh
 ```
@@ -24,8 +24,8 @@ We recommend you to start pchain auto-update service, so you don't need to updat
 ```
 sudo apt-get install jq
 cd ~
-cp ~/pchain_mainnet_v1.0.19/pchain.cron ~/pchain/scripts/
-cp ~/pchain_mainnet_v1.0.19/scripts/* ~/pchain/scripts/
+cp ~/pchain_mainnet_v1.0.23/pchain.cron ~/pchain/scripts/
+cp ~/pchain_mainnet_v1.0.23/scripts/* ~/pchain/scripts/
 sudo crontab -u YourUserName ~/pchain/scripts/pchain.cron 
 crontab -l
 ```
