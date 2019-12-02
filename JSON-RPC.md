@@ -2477,7 +2477,7 @@ Send an application of Child Chain Creation, save the application into the Chain
 
 ##### Parameters
 
-1. `from`, address - the address who triggers the action
+1. `from`, address - the address who triggers the action (Dont create different child chain with same address)
 2. `chainId`, string - child chain id
 3. `minValidators`, hex string - Minimum Validators of the new Child Chain
 4. `minDepositAmount`, hex string - Minimum Deposit PAI of the new Child Chain
