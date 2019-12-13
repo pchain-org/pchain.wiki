@@ -7,7 +7,7 @@ Multi-chain is the organization structure of co-existing chains in pchain, it co
 
 Pchain has two types of chains, one is main chain, there is only one main chain in pchain; another is child-chain, there could be many, and they are identical and independent.
 
-Main chain is responsible for balance record/transfer, and storage of child-chains’ data. Child is responsible for running smart contract. For both main chain and child chains, PAI(pchain’s token) is paid for their transaction execution. PAI in mains and child chains have the same value, and can be transferred between main chain and child chains.
+Main chain is responsible for balance record/transfer, and storage of child-chains’ data. Child is responsible for running smart contract. For both main chain and child chains, PI(pchain’s token) is paid for their transaction execution. PI in mains and child chains have the same value, and can be transferred between main chain and child chains.
 
 3, design of multi-chain  
 
@@ -15,7 +15,7 @@ Main chain is responsible for balance record/transfer, and storage of child-chai
 
      In pchain, main chain and child chains run their stacks individually, these stacks share same logic for most modules, such as consensus algorithm(PDBFT), receive and process of transaction, storage of block, execution of EVM, etc.
 
-     The difference between main chain’s stack and child chain’s stack is: the stack of main chain limits deployment of smart contract; the stack of child chains does not issue their own token, main chain and child chains share one PAI.
+     The difference between main chain’s stack and child chain’s stack is: the stack of main chain limits deployment of smart contract; the stack of child chains does not issue their own token, main chain and child chains share one PI.
 
   * rpc
 
@@ -35,7 +35,7 @@ Main chain is responsible for balance record/transfer, and storage of child-chai
 
   * Easily create company’s own chain
 
-     Any company has enough PAI and enough valitadors can create one child-chain in pchain. And this child chain would act as a normal public chain or consortium chain, the company will get all features blockchain technology supplies.
+     Any company has enough PI and enough valitadors can create one child-chain in pchain. And this child chain would act as a normal public chain or consortium chain, the company will get all features blockchain technology supplies.
 
   * multi-chain can co-operate together to achieve large scale business logic
 
