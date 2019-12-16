@@ -127,6 +127,7 @@ $ pchain --rpc --rpccorsdomain "http://localhost:3000"
 * [del_applyCandidate](#del_applyCandidate)
 * [del_cancelCandidate](#del_cancelCandidate)
 * [del_checkCandidate](#del_checkCandidate)
+* [del_extractReward](#del_extractReward)
 
 
 ## JSON RPC API Reference
@@ -3012,5 +3013,40 @@ curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method
         "total_proxiedBalance": "0x152d02c7e14af680b000",
         "total_rewardBalance": "0x394c549ef037"
     }
+}
+```
+
+***
+
+#### del_extractReward
+
+Extract all avaliable reward.
+
+##### Parameters
+
+1. `address`: address, 20 Bytes - address to check for balance.
+2. `gasPrice`: `QUANTITY|TAG` -(optional, default: To-Be-Determined) Integer of the gasPrice used for each paid gas
+
+```js
+params: [
+   '0xd833b6738285f4a50cf42cf1a40c4000256589d4',
+   '0x3635c9adc5dea00000'
+]
+```
+
+##### Returns
+
+`hash` hex string - the transaction hash
+
+##### Example
+```js
+// Request
+curl -X POST -H "Content-Type:application/json" --data '{"jsonrpc":"2.0","method":"del_extractReward","params":["0xd833b6738285f4a50cf42cf1a40c4000256589d4", '0x3635c9adc5dea00000'],"id":1}'
+
+// Result
+{
+    "jsonrpc": "2.0",
+    "id": 1,
+    "result": "0xadef13..."
 }
 ```
