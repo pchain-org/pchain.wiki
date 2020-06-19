@@ -3,7 +3,6 @@ First, sync child_0's block
 wget https://github.com/pchain-org/pchain/releases/download/v1.0.01/child_0_config.tar.gz -P ~
 cd ~
 tar -zxf child_0_config.tar.gz
-cp ~/child_0_config/run.sh ~/pchain/
 mkdir ~/pchain/.pchain/child_0
 cp ~/child_0_config/*.json ~/pchain/.pchain/child_0/
 cd ~/pchain
