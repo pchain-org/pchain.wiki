@@ -6,4 +6,4 @@ There you will find everything you need to get familiar with the protocol, how t
 
 For Chinese (中文) users:
 
-https://https://pchaindoc.readthedocs.io/
+https://pchaindoc.readthedocs.io/
